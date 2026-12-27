@@ -383,21 +383,31 @@ export async function ensureOccurrenceBlock(userId: string, seriesId: string, da
   });
 }
 
-export async function skipOccurrence(userId: string, seriesId: string, date: string) {
+export async function skipOccurrence(
+  userId: string,
+  seriesId: string,
+  date: string,
+): Promise<void> {
   const { series, stored } = await requireOccurrence(db(), userId, seriesId, date);
   if (stored) return deleteBlock(userId, stored.id);
   await requireRoom(db(), userId, 'blocks');
 
-  await db().timeBlock.create({
-    data: {
-      ...contentOf(series),
-      userId,
-      seriesId,
-      occurrenceDate: toDate(date),
-      localDate: toDate(date),
-      isSkipped: true,
-    },
-  });
+  try {
+    await db().timeBlock.create({
+      data: {
+        ...contentOf(series),
+        userId,
+        seriesId,
+        occurrenceDate: toDate(date),
+        localDate: toDate(date),
+        isSkipped: true,
+      },
+    });
+  } catch (error) {
+    if (!isDuplicate(error)) throw error;
+    // Another request saved this day first, so this one now skips what it saved.
+    await skipOccurrence(userId, seriesId, date);
+  }
 }
 
 /** Applies `changes` to every day of a series, including those already changed on their own. */
