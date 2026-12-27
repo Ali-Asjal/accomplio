@@ -106,6 +106,9 @@ test('the header and dock move between workspaces, each with its own sidebar', a
 
   await modes.getByRole('link', { name: 'Calendar' }).click();
   await expect(page).toHaveURL('/today');
+
+  await page.getByRole('link', { name: 'Intent, go to Home' }).click();
+  await expect(page).toHaveURL('/home');
 });
 
 test('the header has the date on the left, then the view and the workspaces on the right', async ({

@@ -64,7 +64,16 @@ export function AppShell({ workspace, toolbar, actions, sidebar, children }: App
             </Button>
           </Tooltip>
         )}
-        <Logo className="hidden size-8 md:block" line={32} />
+        <Tooltip label="Home">
+          {/* The space around it makes it easier to hit without moving anything. */}
+          <Link
+            href="/home"
+            aria-label="Intent, go to Home"
+            className="-m-1.5 hidden shrink-0 rounded-xl p-1.5 md:block"
+          >
+            <Logo className="block size-8" line={32} />
+          </Link>
+        </Tooltip>
         {toolbar}
         <div className="ml-auto flex shrink-0 items-center justify-end gap-2 sm:gap-3">
           {actions}
