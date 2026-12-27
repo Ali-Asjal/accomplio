@@ -16,6 +16,4 @@ const benchmark = {
   render,
 };
 
-export type Benchmark = typeof benchmark;
-
 Object.assign(window, { benchmark });

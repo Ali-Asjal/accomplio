@@ -20,7 +20,6 @@ const details = {
 export const createTimelapseSchema = z.strictObject(details);
 
 export const timelapseSchema = z.object({ ...details, createdAt: z.iso.datetime() });
-export const timelapseResponseSchema = z.object({ timelapse: timelapseSchema });
 export const timelapseListSchema = z.object({ timelapses: z.array(timelapseSchema) });
 
 export type CreateTimelapse = z.infer<typeof createTimelapseSchema>;

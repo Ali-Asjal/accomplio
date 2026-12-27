@@ -48,9 +48,7 @@ export const reorderSchema = z.strictObject({ ids: z.array(z.string()).min(1).ma
 
 export const reorderGoalsSchema = reorderSchema.extend({ status: z.enum(goalStatuses) });
 
-export type CreateGoal = z.input<typeof createGoalSchema>;
 export type UpdateGoal = z.infer<typeof updateGoalSchema>;
-export type CreateMilestone = z.input<typeof createMilestoneSchema>;
 export type UpdateMilestone = z.infer<typeof updateMilestoneSchema>;
 
 /** `today` is the visitor's local date, which the server can't know. */

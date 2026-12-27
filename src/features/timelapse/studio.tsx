@@ -15,6 +15,7 @@ import { RenderError, type RenderProblem } from '@/media/render/renderer';
 import { webRenderer } from '@/media/render/web-renderer';
 import type { Capture, Render } from '@/media/storage/frame-store';
 import { DeleteButton, ErrorMessage } from '../goals/controls';
+import { saveFile } from '../save-file';
 import { formatStart } from '../sessions/format';
 import { useTimeFormat } from '../settings/use-clock';
 import { useCleanUp, useFrameBytes, useObjectUrl, useSaveEdit } from './api';
@@ -214,18 +215,6 @@ function Editor({ session, clip: latest, capture }: Readonly<EditorProps>) {
       </div>
     </div>
   );
-}
-
-function saveFile(file: Blob, name: string) {
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  // The browser reads the address after this returns.
-  setTimeout(() => {
-    URL.revokeObjectURL(url);
-  }, 60_000);
 }
 
 type ActionsProps = {
