@@ -51,7 +51,8 @@ export function apiRoute<Params = Record<string, never>>(handler: Handler<Params
 
 /** The address with each of its IDs put back to the name it has in the route. */
 async function routeOf(request: Request, params: Promise<unknown>) {
-  const named = Object.entries((await params) as Record<string, string>);
+  // A route without IDs is given no params at all.
+  const named = Object.entries(((await params) ?? {}) as Record<string, string>);
   return new URL(request.url).pathname
     .split('/')
     .map((part) => {
