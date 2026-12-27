@@ -132,6 +132,8 @@ function createAuth() {
       ...(google && { google: { ...google, prompt: 'select_account' as const } }),
     },
     account: {
+      // Nothing here uses the tokens again, and GitHub's don't expire.
+      encryptOAuthTokens: true,
       accountLinking: {
         // For someone signed in who asks to connect another account, whose address is often
         // different. Signing in still joins accounts only by an address that both have confirmed.

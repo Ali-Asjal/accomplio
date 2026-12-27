@@ -20,6 +20,9 @@ had a guest account, which is deleted after a day.
   address is confirmed.)_ The app doesn't send mail, so nothing proves that whoever chose the
   password owns the address. Otherwise someone could sign up with another person's address, wait for
   them to use Google, and share their account.
+- **Access and refresh tokens are encrypted** with `BETTER_AUTH_SECRET` before they are stored. The app
+  doesn't use them after signing in. Ones stored before 27 December 2026 are encrypted the next time
+  their owner signs in.
 - **Passwords have 8 to 128 characters,** with no rules about which. Better Auth stores a scrypt hash.
 - **Limits by address, every 10 minutes:** 10 sign-ins with a password and 5 new accounts.
 - **One set of rules.** The form and the server both use the schemas in `src/contracts/sign-in.ts`.
