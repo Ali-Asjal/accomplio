@@ -1,8 +1,74 @@
 # Intent
 
+[![CI](https://github.com/Ali-Asjal/intent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ali-Asjal/intent/actions/workflows/ci.yml)
+
 A web-first focus hub: time blocking, goals with milestones, and private webcam timelapses.
 
-> Early development. There is no live demo yet.
+**[Open the live demo](https://intent-eta-steel.vercel.app)** and choose **Continue as guest**. It
+needs no account, and starts with sample goals and a planned week.
+
+![A week in the calendar, with planned blocks and the time worked on each](docs/images/calendar.png)
+
+## What it does
+
+- **Plan:** drag blocks around a day, week or month, by pointer, touch or keyboard. Repeats can be
+  changed for one day, the days that follow or all of them.
+- **Move goals forward:** progress is the milestones completed. A milestone can go on the calendar as
+  a task, and ticking it there completes it.
+- **Focus:** time a session with a stopwatch, a countdown or a pomodoro, and see the time worked
+  against the plan.
+- **Record, if you want to:** turn a session into a timelapse, then trim, crop and label it in the
+  studio. Recording needs a current Chrome or Edge on a computer. Everything else works in other
+  browsers.
+- **Look back:** stats by day, tag and goal, and a history to filter and export.
+
+![Goals with their milestones, due dates and focused time](docs/images/goals.png)
+
+## Privacy
+
+Footage never leaves the browser. Frames are captured, stored, rendered and edited there, and the
+server only learns a clip's length, size and shape. The microphone is never used, there are no
+analytics, and the content security policy lets pages contact only this site. See the
+[privacy page](https://intent-eta-steel.vercel.app/privacy).
+
+## How it is built
+
+Next.js, React and strict TypeScript, with PostgreSQL through Prisma, Better Auth, TanStack Query,
+Tailwind CSS, WebCodecs and IndexedDB.
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI[React UI<br/>src/features] --> Media[Capture, storage, render<br/>src/media, in workers]
+    Media --> IDB[(IndexedDB<br/>footage)]
+  end
+  UI -- "/api/v1, checked with Zod" --> Services[Services<br/>src/server]
+  Services --> DB[(PostgreSQL<br/>plans, goals, session times)]
+  Domain[Pure rules<br/>src/domain] -.-> UI
+  Domain -.-> Media
+  Domain -.-> Services
+```
+
+Lint rules enforce the boundaries: `src/domain` has no framework or browser code, `src/media` knows
+nothing of React or the server, and only `src/server` can reach the database.
+
+Some decisions worth reading, out of [all of them](docs/adr):
+
+- [Sampling still frames](docs/adr/0007-capture.md) in a worker instead of recording video, so that a
+  crash loses next to nothing and storage has a fixed limit.
+- [WebCodecs over FFmpeg.wasm](docs/adr/0008-renderer.md), after
+  [a benchmark](docs/benchmarks/render.md): 14 seconds against 86 for a 60-second 1080p video.
+- [Calendar changes that show at once](docs/adr/0005-instant-calendar-changes.md), with undo, and are
+  sent again after a reload.
+- [Keeping a guest's work](docs/adr/0015-connected-accounts-and-guest-upgrade.md) by upgrading the
+  account in place.
+
+## Status
+
+Planning, goals, sessions, recording and the studio work. Still to come are a fallback for browsers
+that can't sample frames, a storage manager, and focus detection that runs in the browser. Recording
+has been [measured for 30 minutes](docs/benchmarks/capture.md) in a hidden tab with a simulated
+camera, but not yet for hours with a real one.
 
 ## Local setup
 

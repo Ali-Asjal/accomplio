@@ -38,19 +38,21 @@ export async function getHorizon(userId: string, today: string): Promise<Horizon
       goalTitle: block.goal?.title ?? null,
       color: toColor(block.color) ?? toColor(block.goal?.color),
     })),
-    ...milestones.flatMap((milestone) =>
-      milestone.dueDate
+    ...milestones.flatMap((milestone) => {
+      // Read after its milestone, so it is missing if it was deleted in between.
+      const goal = milestone.goal as typeof milestone.goal | null;
+      return goal && milestone.dueDate
         ? {
             id: milestone.id,
             type: 'milestone' as const,
             title: milestone.title,
             date: toLocalDate(milestone.dueDate),
             startMinute: null,
-            goalTitle: milestone.goal.title,
-            color: toColor(milestone.goal.color),
+            goalTitle: goal.title,
+            color: toColor(goal.color),
           }
-        : [],
-    ),
+        : [];
+    }),
     ...goals.flatMap((goal) =>
       goal.targetDate
         ? {

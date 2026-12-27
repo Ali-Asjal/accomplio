@@ -134,7 +134,7 @@ export function guestUpgrade(mail: Mailer, site: string) {
                 password,
               },
             });
-            // If the address isn't the guest's own, whoever it belongs to is now the only one in.
+            // If the address isn't the guest's own, the guest doesn't stay signed in to its account.
             await tx.session.deleteMany({
               where: { userId, ...(here && { id: { not: here } }) },
             });

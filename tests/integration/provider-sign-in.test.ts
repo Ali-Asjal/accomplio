@@ -35,6 +35,21 @@ describe('signing in through another site', () => {
     expect(await accountsOf(person.email)).toEqual([provider]);
   });
 
+  it.each(['google', 'github'] as const)(
+    'keeps the access token from %s only in encrypted form',
+    async (provider) => {
+      const person = someone();
+      await visit(provider, person);
+
+      const { accessToken } = await db().account.findFirstOrThrow({
+        where: { user: { email: person.email } },
+      });
+      // What the other site gave is its own name. See `answers` in `providers.ts`.
+      expect(accessToken).toBeTruthy();
+      expect(accessToken).not.toBe(provider);
+    },
+  );
+
   it('opens one account for the same address at both, once each has confirmed it', async () => {
     const person = someone();
     await visit('github', person);

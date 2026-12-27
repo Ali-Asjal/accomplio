@@ -1,6 +1,7 @@
 import type { Session } from '@/contracts/sessions';
 import { toCsv } from '@/domain/sessions/csv';
 import { activeMs } from '@/domain/sessions/time';
+import { saveFile } from '../save-file';
 import { segmentsOf } from './api';
 
 /** Saves the session history as a spreadsheet file. It is made in the browser. */
@@ -18,10 +19,5 @@ export function downloadSessions(sessions: readonly Session[], now: number) {
     ]),
   ]);
   // The mark at the start tells spreadsheets the file is UTF-8.
-  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], { type: 'text/csv' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'intent-sessions.csv';
-  link.click();
-  URL.revokeObjectURL(url);
+  saveFile(new Blob(['\uFEFF', csv], { type: 'text/csv' }), 'intent-sessions.csv');
 }

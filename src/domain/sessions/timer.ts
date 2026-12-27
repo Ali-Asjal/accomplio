@@ -6,9 +6,6 @@ import { activeMs } from './time';
 export const timerModes = ['STOPWATCH', 'COUNTDOWN', 'POMODORO'] as const;
 export type TimerMode = (typeof timerModes)[number];
 
-export const toTimerMode = (value: string): TimerMode =>
-  timerModes.find((mode) => mode === value) ?? 'STOPWATCH';
-
 export type Timed = {
   timerMode: TimerMode;
   pomodoro: Pomodoro | null;

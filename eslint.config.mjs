@@ -78,7 +78,8 @@ export default defineConfig([
 
   prettier,
   globalIgnores([
-    '.next/**',
+    // Hidden folders hold build output and tools' own files, at any depth.
+    '**/.*/**',
     'out/**',
     'build/**',
     'coverage/**',

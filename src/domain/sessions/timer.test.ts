@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { defaultPomodoro } from './pomodoro';
-import { readTimer, shownMs, toTimerMode } from './timer';
+import { readTimer, shownMs } from './timer';
 
 const minute = 60_000;
 const running = [{ startedAt: 0, endedAt: null }];
@@ -55,9 +55,4 @@ describe('readTimer', () => {
 it('shows time left rounded up and other times as they are', () => {
   expect(shownMs({ ms: 59_100, kind: 'left' })).toBe(60_000);
   expect(shownMs({ ms: 59_100, kind: 'worked' })).toBe(59_100);
-});
-
-it('reads an unknown way of timing as a stopwatch', () => {
-  expect(toTimerMode('COUNTDOWN')).toBe('COUNTDOWN');
-  expect(toTimerMode('')).toBe('STOPWATCH');
 });

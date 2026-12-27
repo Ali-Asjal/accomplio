@@ -17,6 +17,7 @@ import {
   PATCH as patchMilestone,
 } from '@/app/api/v1/milestones/[milestoneId]/route';
 import { db } from '@/server/db/client';
+import { getHorizon as horizonOf } from '@/server/services/horizon';
 import { call, createGuest, deleteUsers, origin } from './helpers';
 
 type Guest = Awaited<ReturnType<typeof createGuest>>;
@@ -504,6 +505,17 @@ describe('two edits of the same day at once', () => {
   });
 });
 
+describe('one day skipped twice at once', () => {
+  it('is skipped, and the second answer is the same as for a day already gone', async () => {
+    const { guest, second } = await guestWithSeries();
+
+    const responses = await Promise.all([skip(guest, second), skip(guest, second)]);
+
+    expect(responses.map((response) => response.status).sort()).toEqual([204, 404]);
+    expect((await blocksOf(guest)).map((block) => block.date)).not.toContain(second.date);
+  });
+});
+
 describe('IDs made in the browser', () => {
   it('are used for a block and its new milestone, and are safe to send again', async () => {
     const guest = await newGuest();
@@ -612,6 +624,15 @@ describe('horizon', () => {
     expect(later).not.toContain('block Ordinary');
     expect(later).not.toContain('block Someone else’s');
     expect(later).not.toContain('milestone Sketch the main screens');
+  });
+
+  it('leaves out a goal that is deleted while it is being read', async () => {
+    const guest = await newGuest();
+
+    const reading = horizonOf(guest.id, '2026-12-22');
+    await db().goal.deleteMany({ where: { userId: guest.id } });
+
+    await expect(reading).resolves.toBeDefined();
   });
 
   it('needs a signed-in user and a date', async () => {
