@@ -9,9 +9,9 @@ test('a milestone can be added to the calendar as a repeat and removed', async (
   await continueAsGuest(page);
   await page.goto('/goals');
 
-  await page.getByRole('button', { name: 'Add to calendar: Put it online' }).click();
+  await page.getByRole('button', { name: 'Add to calendar: Take a practice test' }).click();
   const dialog = page.getByRole('dialog', { name: 'Add to calendar' });
-  await expect(dialog.getByLabel('Title')).toHaveValue('Put it online');
+  await expect(dialog.getByLabel('Title')).toHaveValue('Take a practice test');
   await expect(dialog.getByLabel('Date')).toHaveValue('2026-12-22');
   await expect(dialog.getByLabel('Time')).toHaveValue('22:00');
   await dialog.getByLabel('Repeat').selectOption('weekly');
@@ -22,7 +22,7 @@ test('a milestone can be added to the calendar as a repeat and removed', async (
 
   await page.getByRole('link', { name: 'Calendar' }).click();
   await expect(page).toHaveURL('/today');
-  const block = page.getByRole('main').getByRole('button', { name: /^Put it online,/ });
+  const block = page.getByRole('main').getByRole('button', { name: /^Take a practice test,/ });
   await expect(block).toContainText('22:00 – 23:00');
   await page.getByRole('button', { name: 'Next day' }).click();
   await expect(block).toHaveCount(0);

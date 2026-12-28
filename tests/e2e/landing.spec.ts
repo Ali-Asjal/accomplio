@@ -50,6 +50,10 @@ test('its links and buttons lead where they say', async ({ page }) => {
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'GitHub' }).first(),
   ).toHaveAttribute('href', 'https://github.com/Ali-Asjal/intent');
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Latent' })).toHaveAttribute(
+    'href',
+    'https://trylatent.co/',
+  );
 
   await page.getByRole('main').getByRole('link', { name: 'Try Intent' }).click();
   await expect(page).toHaveURL('/sign-in');
@@ -89,14 +93,14 @@ test('a goal typed in the first step is followed down the page', async ({ page }
   ).toHaveValue('Learn to sail');
 
   // Done in one place is done in both.
-  await card.getByRole('checkbox', { name: /^Build the first working version/ }).check();
+  await card.getByRole('checkbox', { name: /^Study chapters 1 to 5/ }).check();
   await expect(page.getByRole('status').filter({ hasText: '2 of 4 milestones' })).toBeVisible();
 });
 
 test('the morning can be planned with a pointer or the keyboard, and undone', async ({ page }) => {
   await page.goto('/');
   const morning = page.getByRole('group', { name: 'Wednesday morning' });
-  const build = morning.getByRole('button', { name: /^Build the first working version/ });
+  const build = morning.getByRole('button', { name: /^Study chapters 1 to 5/ });
   await build.scrollIntoViewIfNeeded();
   await expect(build).toContainText('09:00 – 10:30');
 
@@ -115,15 +119,15 @@ test('the morning can be planned with a pointer or the keyboard, and undone', as
   await build.press('Shift+ArrowDown');
   await expect(build).toContainText('08:45 – 10:30');
 
-  await page.getByRole('button', { name: 'Add to calendar: Sit a past paper' }).click();
-  await expect(morning.getByRole('button', { name: /^Sit a past paper/ })).toContainText(
+  await page.getByRole('button', { name: 'Add to calendar: Make the slides' }).click();
+  await expect(morning.getByRole('button', { name: /^Make the slides/ })).toContainText(
     '12:30 – 13:30',
   );
   // The button pressed is gone each time, so the focus goes where its milestone went.
-  await expect(morning.getByRole('button', { name: /^Sit a past paper/ })).toBeFocused();
+  await expect(morning.getByRole('button', { name: /^Make the slides/ })).toBeFocused();
   await page.getByRole('button', { name: 'Undo' }).press('Enter');
   await expect(
-    page.getByRole('button', { name: 'Add to calendar: Sit a past paper' }),
+    page.getByRole('button', { name: 'Add to calendar: Make the slides' }),
   ).toBeFocused();
 });
 
@@ -133,8 +137,8 @@ test('the session is timed and recorded as it is in the app', async ({ page }) =
   const modes = page.getByRole('group', { name: 'Timer', exact: true });
   const timer = session.getByRole('timer');
   const camera = session.getByRole('img', { name: /^Camera preview/ });
-  await expect(session.getByRole('heading')).toHaveText('Build the first working version');
-  await expect(session.getByText('Ship a portfolio project')).toBeVisible();
+  await expect(session.getByRole('heading')).toHaveText('Study chapters 1 to 5');
+  await expect(session.getByText('Pass my final exams')).toBeVisible();
   await expect(timer).toHaveText(/^42:\d\d$/);
   await expect(session.getByText('Recording', { exact: true })).toBeVisible();
   await expect(camera).toBeVisible();
@@ -374,12 +378,12 @@ test.describe('on a phone', () => {
     await page.goto('/');
     await page
       .getByRole('list', { name: 'Unscheduled milestones' })
-      .getByRole('button', { name: 'Add to calendar: Put it online' })
+      .getByRole('button', { name: 'Add to calendar: Take a practice test' })
       .tap();
     await expect(
       page
         .getByRole('group', { name: 'Wednesday morning' })
-        .getByRole('button', { name: /^Put it online/ }),
+        .getByRole('button', { name: /^Take a practice test/ }),
     ).toContainText('08:00 – 09:00');
   });
 

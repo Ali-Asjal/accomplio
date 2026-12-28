@@ -126,3 +126,9 @@ The last two need a running, migrated database.
 
 `npm run screens` retakes the pictures on the landing page from the running app, with sample data.
 Run it, beside `npm run dev`, after a change to how those pages look.
+
+## Credits
+
+Camera-based timelapse recording and aspects of its UI presentation were inspired by
+[Latent](https://trylatent.co/), an iOS focus-timelapse app. Intent is independently developed and is
+not affiliated with or endorsed by Latent.

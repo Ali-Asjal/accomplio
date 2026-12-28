@@ -278,7 +278,7 @@ test.describe('on a phone', () => {
 
   test('a milestone can be dragged out of the drawer onto the calendar', async ({ page }) => {
     await toggle(page).tap();
-    const milestone = sidebar(page).getByText('Put it online').first();
+    const milestone = sidebar(page).getByText('Take a practice test').first();
     // Once the lists above it have loaded and it has stopped moving.
     await milestone.hover({ trial: true });
     await expect(sidebar(page).getByRole('list', { name: 'Later' })).toBeVisible();
@@ -289,7 +289,7 @@ test.describe('on a phone', () => {
     );
     await toggle(page).tap();
     await expect(
-      page.getByRole('main').getByRole('button', { name: /^Put it online,/ }),
+      page.getByRole('main').getByRole('button', { name: /^Take a practice test,/ }),
     ).toBeVisible();
   });
 

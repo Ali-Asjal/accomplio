@@ -293,9 +293,9 @@ describe('links', () => {
     });
 
     // The kind of work it was outlives the goal too.
-    expect(goal?.tag).toBe('Business');
+    expect(goal?.tag).toBe('Academics');
     expect(await sessionsOf(guest)).toMatchObject([
-      { id: session.id, goalId: null, tag: 'Business' },
+      { id: session.id, goalId: null, tag: 'Academics' },
     ]);
   });
 
@@ -306,7 +306,7 @@ describe('links', () => {
     expect(own.tag).toBe('Academics');
     await act(complete, guest, own.id, {});
     const tied = await started(guest, { goalId: goal?.id, tag: 'Personal' });
-    expect(tied.tag).toBe('Business');
+    expect(tied.tag).toBe('Academics');
     await act(discard, guest, tied.id);
 
     const edit = async (body: unknown) => {
@@ -319,7 +319,7 @@ describe('links', () => {
       return (await sessionsOf(guest))[0]?.tag;
     };
     expect(await edit({ tag: 'Side project' })).toBe('Side project');
-    expect(await edit({ goalId: goal?.id })).toBe('Business');
+    expect(await edit({ goalId: goal?.id })).toBe('Academics');
     expect(await edit({ goalId: null })).toBe('Side project');
     expect(await edit({ tag: null })).toBeNull();
   });

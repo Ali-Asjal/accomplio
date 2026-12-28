@@ -54,7 +54,7 @@ test('the content security policy lets every page work and stops the rest', asyn
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   }
   await page.goto('/goals');
-  await page.getByRole('button', { name: 'Start session: Put it online' }).click();
+  await page.getByRole('button', { name: 'Start session: Take a practice test' }).click();
   await timerOnly(page);
   await finish(page);
   expect(blocked).toEqual([]);

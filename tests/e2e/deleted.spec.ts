@@ -9,16 +9,16 @@ test('deleted goals and milestones can be brought back from Settings', async ({ 
   await continueAsGuest(page, { week: true });
   await page.goto('/goals');
   const goal = (name: string) => page.getByRole('article', { name });
-  await goal('Ship a portfolio project')
-    .getByRole('button', { name: 'Delete Put it online' })
+  await goal('Pass my final exams')
+    .getByRole('button', { name: 'Delete Take a practice test' })
     .click();
   const question = page.getByRole('group', { name: /^Delete this/ });
   await expect(question).toContainText('You can restore it from Settings for 30 days.');
   await question.getByRole('button', { name: 'Delete' }).click();
-  await expect(goal('Ship a portfolio project').getByText('Put it online')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Delete Run a 10K' }).click();
+  await expect(goal('Pass my final exams').getByText('Take a practice test')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Delete Run a marathon' }).click();
   await question.getByRole('button', { name: 'Delete' }).click();
-  await expect(goal('Run a 10K')).toHaveCount(0);
+  await expect(goal('Run a marathon')).toHaveCount(0);
 
   // Out of the way, but found from Settings.
   await page.goto('/settings');
@@ -28,54 +28,52 @@ test('deleted goals and milestones can be brought back from Settings', async ({ 
   await expect(list.getByRole('listitem')).toHaveCount(2);
   await expect(list.getByRole('listitem').first()).toContainText('Goal with 1 milestone');
   await expect(list.getByRole('listitem').first()).toContainText('30 days left');
-  await expect(list.getByRole('listitem').last()).toContainText(
-    'Milestone of Ship a portfolio project',
-  );
+  await expect(list.getByRole('listitem').last()).toContainText('Milestone of Pass my final exams');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-  await page.getByRole('button', { name: 'Restore Run a 10K' }).press('Enter');
-  await expect(page.getByText('“Run a 10K” is back in your goals.').first()).toBeVisible();
-  const next = page.getByRole('button', { name: 'Restore Put it online' });
+  await page.getByRole('button', { name: 'Restore Run a marathon' }).press('Enter');
+  await expect(page.getByText('“Run a marathon” is back in your goals.').first()).toBeVisible();
+  const next = page.getByRole('button', { name: 'Restore Take a practice test' });
   await expect(next).toBeFocused();
   await next.press('Enter');
   await expect(page.getByText('Nothing has been deleted lately.')).toBeVisible();
 
   await page.goto('/goals');
-  await expect(goal('Run a 10K').getByText('Run 5 km without stopping')).toBeVisible();
-  await expect(goal('Ship a portfolio project').getByText('Put it online')).toBeVisible();
+  await expect(goal('Run a marathon').getByText('Run 10 km without stopping')).toBeVisible();
+  await expect(goal('Pass my final exams').getByText('Take a practice test')).toBeVisible();
 });
 
 test('a goal brings back what was planned for it, and can be deleted for good', async ({
   page,
 }) => {
   await continueAsGuest(page, { week: true });
-  const planned = page.getByRole('main').getByRole('button', { name: /^Portfolio project/ });
+  const planned = page.getByRole('main').getByRole('button', { name: /^Study for exams/ });
   await page.goto('/settings/history');
   const log = page.getByRole('main');
-  await expect(log).toContainText('Ship a portfolio project');
+  await expect(log).toContainText('Pass my final exams');
 
   await page.goto('/goals');
-  await page.getByRole('button', { name: 'Delete Ship a portfolio project' }).click();
+  await page.getByRole('button', { name: 'Delete Pass my final exams' }).click();
   const question = page.getByRole('group', { name: /^Delete this/ });
   await question.getByRole('button', { name: 'Delete' }).click();
-  await expect(page.getByRole('article', { name: 'Ship a portfolio project' })).toHaveCount(0);
+  await expect(page.getByRole('article', { name: 'Pass my final exams' })).toHaveCount(0);
   await page.goto('/settings/history');
-  await expect(log).toContainText('Portfolio project');
-  await expect(log).not.toContainText('Ship a portfolio project');
+  await expect(log).toContainText('Study for exams');
+  await expect(log).not.toContainText('Pass my final exams');
 
   await page.goto('/settings/deleted');
-  await page.getByRole('button', { name: 'Restore Ship a portfolio project' }).click();
+  await page.getByRole('button', { name: 'Restore Pass my final exams' }).click();
   await expect(page.getByText('Nothing has been deleted lately.')).toBeVisible();
   await page.goto('/settings/history');
-  await expect(log).toContainText('Ship a portfolio project');
+  await expect(log).toContainText('Pass my final exams');
   await expect(planned.first()).toBeVisible();
 
   await page.goto('/goals');
-  await page.getByRole('button', { name: 'Delete Run a 10K' }).click();
+  await page.getByRole('button', { name: 'Delete Run a marathon' }).click();
   await question.getByRole('button', { name: 'Delete' }).click();
-  await expect(page.getByRole('article', { name: 'Run a 10K' })).toHaveCount(0);
+  await expect(page.getByRole('article', { name: 'Run a marathon' })).toHaveCount(0);
   await page.goto('/settings/deleted');
-  await page.getByRole('button', { name: 'Delete for good: Run a 10K' }).click();
+  await page.getByRole('button', { name: 'Delete for good: Run a marathon' }).click();
   await question.getByRole('button', { name: 'Delete' }).click();
   await expect(page.getByText('Nothing has been deleted lately.')).toBeVisible();
   await page.reload();

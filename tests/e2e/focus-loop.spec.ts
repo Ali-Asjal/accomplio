@@ -65,18 +65,18 @@ test('finishing work on a milestone can complete it, and the goal shows the time
 }) => {
   await continueAsGuest(page);
   await page.goto('/goals');
-  await page.getByRole('button', { name: 'Start session: Put it online' }).click();
+  await page.getByRole('button', { name: 'Start session: Take a practice test' }).click();
   await timerOnly(page);
   await page.getByRole('button', { name: 'Finish session' }).click();
   const wrapUp = page.getByRole('dialog', { name: 'Session finished' });
-  await expect(wrapUp).toContainText('Put it online');
+  await expect(wrapUp).toContainText('Take a practice test');
   expect(await violations(page)).toEqual([]);
-  await wrapUp.getByLabel('Mark “Put it online” complete').check();
+  await wrapUp.getByLabel('Mark “Take a practice test” complete').check();
   await wrapUp.getByLabel('How did it go?').fill('It is live');
   await wrapUp.getByRole('button', { name: 'Done' }).click();
 
-  await expect(page.getByRole('checkbox', { name: /Put it online/ })).toBeChecked();
-  await expect(page.getByRole('article', { name: 'Ship a portfolio project' })).toContainText(
+  await expect(page.getByRole('checkbox', { name: /Take a practice test/ })).toBeChecked();
+  await expect(page.getByRole('article', { name: 'Pass my final exams' })).toContainText(
     'Focused <1m this week, <1m in total',
   );
   await page.goto('/settings/history');
@@ -89,8 +89,8 @@ test('the start dialog lists what is planned today first', async ({ page }) => {
   await raiseDock(page);
   await dock(page).getByRole('button', { name: 'Start session' }).click();
   const dialog = page.getByRole('dialog', { name: 'Start a session' });
-  await dialog.getByLabel('Goal').selectOption({ label: 'Run a 10K' });
-  await expect(dialog.getByLabel('Milestone')).toContainText('Run 5 km without stopping');
+  await dialog.getByLabel('Goal').selectOption({ label: 'Run a marathon' });
+  await expect(dialog.getByLabel('Milestone')).toContainText('Run 10 km without stopping');
   expect(await violations(page)).toEqual([]);
 
   const planned = dialog.getByRole('region', { name: 'Planned today' });
@@ -170,11 +170,11 @@ test.describe('on a fixed day', () => {
     const quickAdd = page.getByRole('dialog', { name: 'Quick add' });
     await drag(page, await pointAt(day, 10), await pointAt(day, 11));
     await quickAdd.getByRole('button', { name: 'Deep work' }).click();
-    await quickAdd.getByLabel('Goal').selectOption('Ship a portfolio project');
-    await quickAdd.getByLabel('Milestone').selectOption('Put it online');
-    await expect(quickAdd.getByLabel('Title')).toHaveValue('Put it online');
+    await quickAdd.getByLabel('Goal').selectOption('Pass my final exams');
+    await quickAdd.getByLabel('Milestone').selectOption('Take a practice test');
+    await expect(quickAdd.getByLabel('Title')).toHaveValue('Take a practice test');
     await quickAdd.getByRole('button', { name: 'Save' }).click();
-    await expect(blockNamed(page, 'Put it online')).toHaveClass(/bg-goal-indigo/);
+    await expect(blockNamed(page, 'Take a practice test')).toHaveClass(/bg-goal-indigo/);
 
     await drag(page, await pointAt(day, 13), await pointAt(day, 14));
     await expect(quickAdd.getByRole('button', { name: 'Deep work' })).toHaveAttribute(
@@ -185,20 +185,20 @@ test.describe('on a fixed day', () => {
 
   test('an unscheduled milestone can be dragged onto the calendar', async ({ page }) => {
     const list = sidebar(page).getByRole('list', { name: 'Unscheduled milestones' });
-    const item = list.getByText('Run 5 km without stopping');
+    const item = list.getByText('Run 10 km without stopping');
     const from = await item.boundingBox();
     if (!from) throw new Error('No milestone');
     const day = column(page, 'Tue 22 Dec');
     await drag(page, { x: from.x + 20, y: from.y + 8 }, await pointAt(day, 11));
-    await expect(blockNamed(page, 'Run 5 km without stopping')).toContainText('11:00 – 12:00');
+    await expect(blockNamed(page, 'Run 10 km without stopping')).toContainText('11:00 – 12:00');
     await expect(item).toHaveCount(0);
 
     await page.getByRole('link', { name: 'Goals' }).click();
-    await expect(page.getByRole('article', { name: 'Run a 10K' })).toContainText(
+    await expect(page.getByRole('article', { name: 'Run a marathon' })).toContainText(
       'Planned Tue 22 Dec, 11:00',
     );
     await page.getByRole('link', { name: 'Calendar' }).click();
-    await blockNamed(page, 'Run 5 km without stopping').click();
+    await blockNamed(page, 'Run 10 km without stopping').click();
     await page.getByRole('button', { name: 'Delete', exact: true }).click();
     await expect(item).toBeVisible();
   });
@@ -232,16 +232,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await continueAsGuest(page, { week: true });
       await chooseView(page, 'Week');
       await page.getByRole('button', { name: 'Previous week' }).click();
-      const blocks = blockNamed(page, 'Portfolio project');
+      const blocks = blockNamed(page, 'Study for exams');
       await expect(blocks).toHaveCount(5);
       await expect(blocks.filter({ hasText: ' of 1h 30m' })).not.toHaveCount(0);
       expect(await violations(page)).toEqual([]);
 
       for (const [path, text] of [
-        ['/sessions', 'Portfolio project'],
+        ['/sessions', 'Study for exams'],
         ['/sessions?view=stats', 'focused this week'],
-        ['/settings/history', 'Portfolio project'],
-        ['/goals', 'Portfolio project'],
+        ['/settings/history', 'Study for exams'],
+        ['/goals', 'Pass my final exams'],
       ] as const) {
         await page.goto(path);
         await expect(page.getByRole('main')).toContainText(text, {

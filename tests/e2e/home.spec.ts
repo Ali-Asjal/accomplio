@@ -81,8 +81,8 @@ test('helps someone with nothing planned and no goals to begin', async ({ page }
   await continueAsGuest(page, { home: true });
   const goals = page.getByRole('list', { name: 'Current goals' });
   await expect(goals.getByRole('listitem')).toHaveCount(2);
-  await expect(goals.getByRole('progressbar', { name: /Ship a portfolio project$/ })).toBeVisible();
-  await expect(goals).toContainText('Next: Build the first working version');
+  await expect(goals.getByRole('progressbar', { name: /Pass my final exams$/ })).toBeVisible();
+  await expect(goals).toContainText('Next: Study chapters 1 to 5');
   await page.getByRole('link', { name: 'All goals' }).click();
   await expect(page).toHaveURL('/goals');
 

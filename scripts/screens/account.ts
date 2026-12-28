@@ -19,39 +19,39 @@ type Api = Page['request'];
 
 const goals = [
   {
-    title: 'Ship a portfolio project',
-    why: 'Show what I can build from start to finish.',
+    title: 'Pass my final exams',
+    why: 'Get the grades I need.',
     color: 'indigo',
-    tag: 'Business',
+    tag: 'Academics',
     targetDate: '2027-02-12',
     milestones: [
-      ['Sketch the main screens', '2026-12-04', true],
-      ['Build the first working version', '2026-12-18', true],
-      ['Put it online', '2027-01-22', false],
+      ['Make a study plan', '2026-12-04', true],
+      ['Study chapters 1 to 5', '2026-12-18', true],
+      ['Take a practice test', '2027-01-22', false],
     ],
   },
   {
-    title: 'Pass the statistics exam',
+    title: 'Prepare the team presentation',
     why: null,
     color: 'orange',
-    tag: 'Academics',
+    tag: 'Business',
     targetDate: '2027-01-14',
     milestones: [
-      ['Finish the lecture notes', '2026-11-20', true],
-      ['Problem sets 1 to 5', '2026-12-08', true],
-      ['Problem set 6', '2026-12-17', false],
-      ['Sit a past paper', '2027-01-06', false],
+      ['Agree on the topic', '2026-11-20', true],
+      ['Collect the numbers', '2026-12-08', true],
+      ['Make the slides', '2026-12-17', false],
+      ['Practise it out loud', '2027-01-06', false],
     ],
   },
   {
-    title: 'Run a 10K',
-    why: 'More energy during the week.',
+    title: 'Run a marathon',
+    why: 'Get fit, one run at a time.',
     color: 'teal',
     tag: 'Health',
-    targetDate: '2027-03-20',
+    targetDate: '2027-06-13',
     milestones: [
-      ['Run 5 km without stopping', '2026-12-10', true],
-      ['Run 8 km', '2027-01-30', false],
+      ['Run 10 km without stopping', '2026-12-10', true],
+      ['Run 20 km', '2027-01-30', false],
     ],
   },
 ] as const;
@@ -80,19 +80,19 @@ export async function fill(api: Api) {
       if (completed) await call(`/milestones/${step.id}`, 'PATCH', { completed });
     }
   }
-  const [project = '', exam = '', run = ''] = ids;
+  const [exams = '', presentation = '', run = ''] = ids;
 
   const at = (hour: number, minutes: number) => ({
     startMinute: hour * 60,
     durationMin: minutes,
   });
-  const revision = crypto.randomUUID();
+  const outline = crypto.randomUUID();
   const allDay = { startMinute: null, durationMin: null };
   const blocks = [
     {
-      title: 'Portfolio project',
+      title: 'Study for exams',
       kind: 'DEEP_WORK',
-      goalId: project,
+      goalId: exams,
       date: '2026-11-09',
       ...at(9, 90),
       repeat: 'weekly',
@@ -108,7 +108,7 @@ export async function fill(api: Api) {
       weekdays: [2, 4, 6],
     },
     {
-      title: 'Statistics lecture',
+      title: 'Biology class',
       kind: 'EVENT',
       date: '2026-12-14',
       ...at(11, 90),
@@ -116,33 +116,33 @@ export async function fill(api: Api) {
       weekdays: [1, 3],
     },
     {
-      title: 'Problem set 6',
+      title: 'Make the slides',
       kind: 'TASK',
-      goalId: exam,
-      milestoneId: steps.get('Problem set 6'),
+      goalId: presentation,
+      milestoneId: steps.get('Make the slides'),
       date: '2026-12-17',
       ...at(13, 120),
     },
     {
-      id: revision,
-      title: 'Revise chapters 4 and 5',
+      id: outline,
+      title: 'Write the outline',
       kind: 'DEEP_WORK',
-      goalId: exam,
+      goalId: presentation,
       date: '2026-12-15',
       ...at(13.5, 90),
     },
     {
-      title: 'Past paper practice',
+      title: 'Plan the slides',
       kind: 'DEEP_WORK',
-      goalId: exam,
+      goalId: presentation,
       date: '2026-12-16',
       ...at(14, 90),
     },
     { title: 'Lunch with Sam', kind: 'EVENT', date: '2026-12-18', ...at(12, 60) },
     {
-      title: 'Write the README',
+      title: 'Review my class notes',
       kind: 'DEEP_WORK',
-      goalId: project,
+      goalId: exams,
       date: '2026-12-18',
       ...at(14, 75),
     },
@@ -163,14 +163,14 @@ export async function fill(api: Api) {
   const { blocks: planned } = (await call('/blocks?from=2026-12-14&to=2026-12-14', 'GET')) as {
     blocks: { title: string; seriesId: string | null }[];
   };
-  const mornings = planned.find(({ title }) => title === 'Portfolio project')?.seriesId ?? '';
+  const mornings = planned.find(({ title }) => title === 'Study for exams')?.seriesId ?? '';
   const session = (await (await api.get(`${site}/api/auth/get-session`)).json()) as {
     user: { id: string };
   };
-  await addSessions(session.user.id, { project, exam, mornings, revision });
+  await addSessions(session.user.id, { exams, presentation, mornings, outline });
 }
 
-type Ids = { project: string; exam: string; mornings: string; revision: string };
+type Ids = { exams: string; presentation: string; mornings: string; outline: string };
 type Work = {
   title: string;
   goalId: string | null;
@@ -179,7 +179,7 @@ type Work = {
   minutes: number;
   planned: number | null;
   /** The plan it was done for: a day of the repeat, or a block of its own. */
-  plan: 'morning' | 'revision' | null;
+  plan: 'morning' | 'outline' | null;
 };
 
 const dayOf = (date: Date) => date.toISOString().slice(0, 10);
@@ -189,7 +189,7 @@ const today = dayOf(now);
 const utc = (date: Date) => date.toISOString().slice(0, -1);
 
 /** Six weeks of work, the same on every run. */
-function pastWork({ project, exam }: Ids): Work[] {
+function pastWork({ exams, presentation }: Ids): Work[] {
   const lengths = [78, 90, 52, 84, 71, 95, 66];
   const work: Work[] = [];
   const first = Date.UTC(2026, 10, 9);
@@ -201,8 +201,8 @@ function pastWork({ project, exam }: Ids): Work[] {
     // A few mornings go by without it, as they do.
     if (weekday >= 1 && weekday <= 5 && day % 11 !== 7) {
       work.push({
-        title: 'Portfolio project',
-        goalId: project,
+        title: 'Study for exams',
+        goalId: exams,
         tag: null,
         startedAt: at(9, date === today ? 4 : ([4, 0, 9, 2, 6][day % 5] ?? 0)),
         minutes: date === today ? 78 : (lengths[day % lengths.length] ?? 60),
@@ -212,20 +212,20 @@ function pastWork({ project, exam }: Ids): Work[] {
     }
     if (date === '2026-12-15' || (date < '2026-12-14' && [2, 4, 0].includes(weekday))) {
       work.push({
-        title: 'Statistics',
-        goalId: exam,
+        title: 'Team presentation',
+        goalId: presentation,
         tag: null,
         startedAt: at(13, 32 + (day % 5)),
         minutes: date === '2026-12-15' ? 85 : 40 + ((day * 17) % 75),
         planned: 90,
-        plan: date === '2026-12-15' ? 'revision' : null,
+        plan: date === '2026-12-15' ? 'outline' : null,
       });
     }
     if (date < '2026-12-14' && [3, 6].includes(weekday)) {
       work.push({
-        title: 'Edit the holiday video',
+        title: 'Read a book',
         goalId: null,
-        tag: 'Content',
+        tag: 'Personal',
         startedAt: at(16, 5),
         minutes: 35 + ((day * 23) % 60),
         planned: null,
@@ -241,7 +241,7 @@ async function addSessions(userId: string, ids: Ids) {
     for (const { title, goalId, tag, startedAt, minutes, planned, plan } of pastWork(ids)) {
       const id = crypto.randomUUID();
       const endedAt = new Date(startedAt.getTime() + minutes * 60_000);
-      let blockId = plan === 'revision' ? ids.revision : null;
+      let blockId = plan === 'outline' ? ids.outline : null;
       if (plan === 'morning') {
         // As the app does when a session starts on a repeat: that day becomes a block of its own.
         blockId = crypto.randomUUID();
