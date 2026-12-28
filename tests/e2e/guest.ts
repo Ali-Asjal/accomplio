@@ -21,7 +21,7 @@ export async function continueAsGuest(page: Page, { week = false, home = false }
       await route.continue({ headers: { ...headers, 'x-time-zone': '' } });
     });
   }
-  await page.goto('/');
+  await page.goto('/sign-in');
   await page.getByRole('button', { name: 'Continue as guest' }).click();
   // The local database takes one connection, so guests made at the same moment wait in line.
   await expect(page).toHaveURL('/home', { timeout: 15_000 });

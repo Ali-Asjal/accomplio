@@ -45,6 +45,7 @@ test('the content security policy lets every page work and stops the rest', asyn
     '/sessions',
     '/settings',
     '/today',
+    '/sign-in',
     '/forgot-password',
     '/privacy',
     '/nowhere',
@@ -94,10 +95,10 @@ test('everything can be exported, and the account deleted', async ({ page }) => 
 
   await page.getByRole('button', { name: 'Delete account and all data' }).click();
   await dialog.getByRole('button', { name: 'Delete everything' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
   await expect(page.getByRole('button', { name: 'Continue as guest' })).toBeVisible();
   await page.goto('/today');
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
 });
 
 test('the icon and share image are there', async ({ page }) => {

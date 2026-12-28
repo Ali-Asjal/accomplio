@@ -89,7 +89,7 @@ describe('connecting another account', () => {
 
     const { to } = await visit('github', someone({ verified: false }), cookie);
 
-    expect(to).toBe('/?error=unable_to_link_account');
+    expect(to).toBe('/sign-in?error=unable_to_link_account');
     expect(await accountsOf(id)).toEqual(['credential']);
   });
 
@@ -99,7 +99,7 @@ describe('connecting another account', () => {
 
     const { to } = await visit('google', theirs.person, cookie);
 
-    expect(to).toBe('/?error=account_already_linked_to_different_user');
+    expect(to).toBe('/sign-in?error=account_already_linked_to_different_user');
     expect(await accountsOf(id)).toEqual(['credential']);
     expect(await accountsOf(theirs.id)).toEqual(['google']);
   });

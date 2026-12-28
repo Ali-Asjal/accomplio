@@ -62,8 +62,9 @@ async function touch(page: Page, from: Point, to: Point, held?: () => Promise<vo
   }
   await send('touchEnd', []);
   await input.detach();
-  // A tap straight after a flick only stops the glide, as on any touch screen.
-  await page.waitForTimeout(500);
+  // A tap straight after a flick only stops the glide, as on any touch screen. Chrome can take more
+  // than half a second over it.
+  await page.waitForTimeout(900);
 }
 
 for (const { name, width, height, touch: hasTouch } of sizes) {
@@ -72,6 +73,10 @@ for (const { name, width, height, touch: hasTouch } of sizes) {
 
     test('the pages before signing in fit', async ({ page }) => {
       await page.goto('/');
+      expect(await pageOverflow(page), 'landing').toBeLessThanOrEqual(0);
+      expect(await outOfReach(page), 'landing').toEqual([]);
+
+      await page.goto('/sign-in');
       await page.getByRole('tab', { name: 'Create account' }).click();
       await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByText('Enter your name.')).toBeVisible();

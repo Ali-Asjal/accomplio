@@ -66,7 +66,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 test('the header and dock move between workspaces, each with its own sidebar', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Go to Home' }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'Open Intent' }).click();
   await expect(page).toHaveURL('/home');
 
   const modes = page.getByRole('navigation', { name: 'Workspace' });

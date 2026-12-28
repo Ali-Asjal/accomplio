@@ -157,6 +157,6 @@ test('signing out offers to delete the footage', async ({ page }) => {
   const dialog = page.getByRole('dialog', { name: 'Delete recordings from this browser?' });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await dialog.getByRole('button', { name: 'Delete and sign out' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
   expect(await framesOnDisk(page)).toBe(0);
 });

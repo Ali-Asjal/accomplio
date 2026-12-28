@@ -31,7 +31,7 @@ export async function send(
   if (response.ok) return response;
   // The session has ended.
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load drops cached account data
-  if (response.status === 401) window.location.assign('/');
+  if (response.status === 401) window.location.assign('/sign-in');
   const problem = problemSchema.safeParse(await response.json().catch(() => null));
   throw new ApiError(
     problem.success ? problem.data.error : 'Something went wrong.',

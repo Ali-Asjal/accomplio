@@ -153,7 +153,7 @@ export function SignInOptions({ providers, withEmail, returned }: Readonly<SignI
                   authClient.signIn.social({
                     provider,
                     callbackURL: '/home',
-                    errorCallbackURL: '/',
+                    errorCallbackURL: '/sign-in',
                   }),
                 'sign-in',
               )

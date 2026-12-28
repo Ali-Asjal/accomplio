@@ -16,6 +16,7 @@ import {
   type UpdateSession,
 } from '@/contracts/sessions';
 import { isLive, type Segment } from '@/domain/sessions/session';
+import { readTimer } from '@/domain/sessions/timer';
 import { announceSessions, useRecorder } from '../recording/context';
 import { useNow } from '../schedule/use-now';
 import { refresh, send } from '../api-client';
@@ -59,6 +60,10 @@ export const segmentsOf = (session: Session): Segment[] =>
     startedAt: Date.parse(segment.startedAt),
     endedAt: segment.endedAt === null ? null : Date.parse(segment.endedAt),
   }));
+
+/** What a session's timer says at `now`, by the server's clock. */
+export const readingOf = (session: Session, now: number) =>
+  readTimer(session, segmentsOf(session), now);
 
 // Sent again only if it never arrived. Every session request is safe to repeat.
 const retry = (failures: number, error: Error) => error instanceof TypeError && failures < 2;

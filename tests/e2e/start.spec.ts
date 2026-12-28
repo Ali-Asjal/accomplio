@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('the start page loads without third-party requests', async ({ page, baseURL }) => {
+test('the sign-in page loads without third-party requests', async ({ page, baseURL }) => {
   const origins = new Set<string>();
   page.on('request', (request) => origins.add(new URL(request.url()).origin));
 
-  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.goto('/sign-in', { waitUntil: 'networkidle' });
 
   await expect(page.getByRole('heading', { level: 1, name: 'Intent' })).toBeVisible();
   expect([...origins]).toEqual([baseURL]);
@@ -17,7 +17,7 @@ test('anyone can read about privacy before signing in', async ({ page, baseURL }
   const origins = new Set<string>();
   page.on('request', (request) => origins.add(new URL(request.url()).origin));
 
-  await page.goto('/');
+  await page.goto('/sign-in');
   await page.getByRole('link', { name: 'Privacy' }).click();
   await expect(page).toHaveURL('/privacy');
   await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible();

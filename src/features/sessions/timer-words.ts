@@ -1,11 +1,6 @@
 import type { Session } from '@/contracts/sessions';
-import { readTimer, shownMs, type Reading } from '@/domain/sessions/timer';
 import { formatTimer } from '@/domain/sessions/time';
-import { segmentsOf } from './api';
-
-/** What a session's timer says at `now`, by the server's clock. */
-export const readingOf = (session: Session, now: number) =>
-  readTimer(session, segmentsOf(session), now);
+import { shownMs, type Reading } from '@/domain/sessions/timer';
 
 /** The time to show, such as `24:59`, or `+01:10` once it has run past its end. */
 export const timerText = (reading: Reading) =>

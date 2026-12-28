@@ -145,7 +145,7 @@ function createAuth() {
       },
     },
     // Where a failed sign-in through another site ends up when it can't tell where it began.
-    onAPIError: { errorURL: `${site}/` },
+    onAPIError: { errorURL: `${site}/sign-in` },
     hooks: { before: checkRequest },
     // Removing a way to sign in goes through `/api/v1`, which counts only those that work here.
     disabledPaths: ['/unlink-account'],

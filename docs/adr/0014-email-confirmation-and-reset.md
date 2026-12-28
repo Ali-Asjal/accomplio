@@ -12,7 +12,7 @@ deliver to other people from a domain whose owner has set it up.
 
 - **Resend sends the mail,** with one `fetch` from the server and no new dependency. It sits behind
   the `Mailer` interface in `src/server/mail`.
-- **No mail, no passwords.** Without `RESEND_API_KEY` and `MAIL_FROM`, the start page offers only
+- **No mail, no passwords.** Without `RESEND_API_KEY` and `MAIL_FROM`, the sign-in page offers only
   Google, GitHub and guests, the server refuses passwords, and the pages below don't exist. An
   account whose password can't be recovered is worse than none.
 - **Local work writes messages to a folder,** `MAIL_OUTBOX`, and sends nothing. It comes before

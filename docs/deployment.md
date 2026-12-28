@@ -38,7 +38,7 @@ applies database migrations before building, and a daily clean-up.
 ## Mail
 
 Signing in with an email address and password needs mail, to confirm addresses and replace forgotten
-passwords. Until it is set up, the start page offers only Google, GitHub and guests. An account made
+passwords. Until it is set up, the sign-in page offers only Google, GitHub and guests. An account made
 with a password before then can't be opened, but keeps everything.
 
 It needs a domain of your own. A `vercel.app` address can't send mail.
@@ -67,7 +67,7 @@ Google and GitHub return to one fixed address and mail is set up for production.
 - Delete a test account from Settings.
 - With mail: create an account with an email address, confirm it, and sign in on another device. Then
   choose a new password through "Forgot password?", which signs both out.
-- Without mail: the start page has no email or password field.
+- Without mail: the sign-in page has no email or password field.
 
 ## Going back
 

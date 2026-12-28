@@ -54,16 +54,22 @@ type CameraPanelProps = {
   /** Ends the session when its recording stopped. */
   onRecover: (lastFrameAt: number) => void;
   recovering: boolean;
+  /** For a page with more than one. */
+  label?: string;
 };
 
 /** The camera in the focus view: off until asked for, and always plain to see when on. */
-export function CameraPanel({ onRecover, recovering }: Readonly<CameraPanelProps>) {
+export function CameraPanel({
+  onRecover,
+  recovering,
+  label = 'Timelapse',
+}: Readonly<CameraPanelProps>) {
   const recorder = useRecorder();
   const { phase, problem, frameCount, lastFrameAt } = useRecording();
   const action = actions[phase];
 
   return (
-    <section aria-label="Timelapse" className="flex w-full flex-col items-center gap-2 text-sm">
+    <section aria-label={label} className="flex w-full flex-col items-center gap-2 text-sm">
       {/* Announced, but not a second status beside the timer's. */}
       <p aria-live="polite" className="flex items-center gap-2 text-muted-foreground">
         {phase === 'recording' && (

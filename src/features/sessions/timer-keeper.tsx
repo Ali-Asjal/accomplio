@@ -6,9 +6,9 @@ import type { Session } from '@/contracts/sessions';
 import { dueChange } from '@/domain/sessions/pomodoro';
 import { useRecording } from '../recording/context';
 import { useAutoRounds, useTimerSound } from '../settings/preferences';
-import { segmentsOf, useSessionChange } from './api';
+import { readingOf, segmentsOf, useSessionChange } from './api';
 import { chime } from './chime';
-import { isTicking, readingOf } from './timer-words';
+import { isTicking } from './timer-words';
 import { useTicker } from './use-ticker';
 
 /** How long after something ended it is still worth saying. */

@@ -9,7 +9,7 @@ import { spentLink } from './problems';
 export function Done({
   title,
   children,
-  href = '/',
+  href = '/sign-in',
   action = 'Sign in',
 }: Readonly<{ title: string; children: ReactNode; href?: string; action?: string }>) {
   const heading = useRef<HTMLHeadingElement>(null);

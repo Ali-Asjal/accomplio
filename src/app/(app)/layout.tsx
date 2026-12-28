@@ -7,7 +7,7 @@ import { currentUser } from '@/server/auth/session';
 export default async function AppLayout({ children }: Readonly<{ children: ReactNode }>) {
   // `headers` comes first: it marks the page as dynamic before anything needs a secret.
   const user = await currentUser(await headers());
-  if (!user) redirect('/');
+  if (!user) redirect('/sign-in');
 
   return <AppProviders user={user}>{children}</AppProviders>;
 }

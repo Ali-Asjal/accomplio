@@ -1,8 +1,6 @@
 'use client';
 
-import { Hourglass, Timer, TimerReset, type LucideIcon } from 'lucide-react';
 import { useId, useState } from 'react';
-import { segmentedGroup, segmentedItem } from '@/components/layout/segmented';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
 import { Input } from '@/components/ui/input';
@@ -15,21 +13,9 @@ import {
   writePomodoro,
   type Pomodoro,
 } from '@/domain/sessions/pomodoro';
-import type { TimerMode } from '@/domain/sessions/timer';
 import { useAutoRounds, usePomodoro, useTimerMode } from '../settings/preferences';
 import { LengthPicker } from './length-picker';
-
-export const timerLabels: Record<TimerMode, string> = {
-  STOPWATCH: 'Stopwatch',
-  COUNTDOWN: 'Countdown',
-  POMODORO: 'Pomodoro',
-};
-
-const modes: { mode: TimerMode; Icon: LucideIcon; hint: string }[] = [
-  { mode: 'STOPWATCH', Icon: Timer, hint: 'Counts up until you finish.' },
-  { mode: 'COUNTDOWN', Icon: Hourglass, hint: 'Counts down, and tells you when time is up.' },
-  { mode: 'POMODORO', Icon: TimerReset, hint: 'Rounds of focus with breaks between them.' },
-];
+import { TimerModes } from './timer-modes';
 
 /** What a countdown starts from when no length was set. */
 const usualCountdown = 25;
@@ -70,26 +56,7 @@ export function TimerPicker({ choice, stopwatchLength }: Readonly<TimerPickerPro
   const { mode, setMode, length, setLength } = choice;
   return (
     <div className="flex flex-col gap-3">
-      <div role="group" aria-label="Timer" className={cn(segmentedGroup, 'w-full')}>
-        {modes.map((one) => (
-          <Button
-            key={one.mode}
-            variant="ghost"
-            size="sm"
-            aria-pressed={mode === one.mode}
-            className={cn(segmentedItem(mode === one.mode), 'min-w-0 flex-1 gap-1.5 px-1.5')}
-            onClick={() => {
-              setMode(one.mode);
-            }}
-          >
-            <one.Icon aria-hidden className="max-[22.5rem]:hidden" />
-            {timerLabels[one.mode]}
-          </Button>
-        ))}
-      </div>
-      <p className="text-center text-xs text-muted-foreground">
-        {modes.find((one) => one.mode === mode)?.hint}
-      </p>
+      <TimerModes value={mode} onChange={setMode} />
       {(mode === 'COUNTDOWN' || (mode === 'STOPWATCH' && stopwatchLength)) && (
         <LengthPicker value={length} onChange={setLength} />
       )}

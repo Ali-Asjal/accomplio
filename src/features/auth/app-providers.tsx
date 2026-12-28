@@ -32,7 +32,7 @@ async function signOut() {
   await authClient.signOut();
   // A full load, so that nothing cached for this account stays in memory.
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- a full load drops cached account data
-  window.location.assign('/');
+  window.location.assign('/sign-in');
 }
 
 export function AppProviders({ user, children }: AppProvidersProps) {

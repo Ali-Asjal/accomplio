@@ -1,8 +1,7 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import type { RenderProblem } from '@/media/render/renderer';
+import { MakingClip } from './making-clip';
 import { useRenderJob, useRenderQueue } from './timelapse-provider';
 
 export const problems: Record<RenderProblem, string> = {
@@ -24,27 +23,13 @@ export function JobStatus({ sessionId }: Readonly<{ sessionId: string }>) {
       </p>
     );
   }
-  const percent = job.state === 'rendering' ? Math.round(job.progress * 100) : 0;
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <p className="text-sm">
-          {job.state === 'waiting' ? 'Waiting to make the video…' : 'Making the timelapse…'}{' '}
-          <span className="tabular-nums" aria-hidden>
-            {percent}%
-          </span>
-        </p>
-        <Progress value={percent} max={100} aria-label="Video progress" />
-      </div>
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={() => {
-          queue.cancel(sessionId);
-        }}
-      >
-        Cancel
-      </Button>
-    </div>
+    <MakingClip
+      waiting={job.state === 'waiting'}
+      progress={job.state === 'rendering' ? job.progress : 0}
+      onCancel={() => {
+        queue.cancel(sessionId);
+      }}
+    />
   );
 }
