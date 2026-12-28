@@ -50,6 +50,10 @@ test('its links and buttons lead where they say', async ({ page }) => {
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'GitHub' }).first(),
   ).toHaveAttribute('href', 'https://github.com/Ali-Asjal/intent');
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Latent' })).toHaveAttribute(
+    'href',
+    'https://trylatent.co/',
+  );
 
   await page.getByRole('main').getByRole('link', { name: 'Try Intent' }).click();
   await expect(page).toHaveURL('/sign-in');

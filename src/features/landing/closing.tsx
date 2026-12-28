@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { bell, Dome, wideBell } from '@/components/ui/dome';
 import { Logo } from '@/components/ui/logo';
 import type { Entry } from './entry';
-import { issues, repository } from './links';
+import { issues, latent, repository } from './links';
 
 const linkClasses =
   'rounded-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline';
@@ -48,7 +48,7 @@ export function SiteFooter({ entry }: Readonly<{ entry: Entry }>) {
               Start as a guest, or sign in to keep your work.
             </p>
           )}
-          <div className="mt-24 flex w-full max-w-[90rem] flex-col items-center gap-x-8 gap-y-6 pb-[max(2rem,env(safe-area-inset-bottom))] text-sm sm:mt-32 lg:flex-row lg:justify-between lg:px-7">
+          <div className="mt-24 flex w-full max-w-[90rem] flex-col items-center gap-x-8 gap-y-6 text-sm sm:mt-32 lg:flex-row lg:justify-between lg:px-7">
             <p className="flex items-center gap-2.5">
               <span aria-hidden>
                 <Logo className="size-7" line={22} />
@@ -82,6 +82,18 @@ export function SiteFooter({ entry }: Readonly<{ entry: Entry }>) {
               </ul>
             </nav>
           </div>
+          <p className="mt-10 max-w-[44rem] pb-[max(2rem,env(safe-area-inset-bottom))] text-xs leading-relaxed text-pretty text-muted-foreground">
+            Camera-based timelapse recording and aspects of its UI presentation were inspired by{' '}
+            <a
+              href={latent}
+              rel="noreferrer"
+              className="rounded-sm underline underline-offset-2 transition-colors hover:text-foreground"
+            >
+              Latent
+            </a>
+            , an iOS focus-timelapse app. Intent is independently developed and is not affiliated
+            with or endorsed by Latent.
+          </p>
         </div>
       </div>
     </footer>
