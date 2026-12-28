@@ -6,12 +6,12 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
 import type { Trim } from '@/domain/timelapse/edit';
 import type { AspectRatio } from '@/domain/timelapse/timelapse';
-import type { Player, PlayerState } from '@/media/render/player';
+import type { Playback, Player, PlayerState } from '@/media/render/player';
 import { formatClip } from './format';
 
 const idle: PlayerState = { ready: false, playing: false, position: 0 };
 
-export const usePlayerState = (player: Player) =>
+export const usePlayerState = (player: Playback) =>
   useSyncExternalStore(player.subscribe, player.getState, () => idle);
 
 type PreviewProps = {
@@ -70,12 +70,10 @@ export function Preview({
   );
 }
 
-function Transport({
-  player,
-  trim,
-  speed,
-  clipMs,
-}: Readonly<Pick<PreviewProps, 'player' | 'trim' | 'speed' | 'clipMs'>>) {
+type TransportProps = Pick<PreviewProps, 'trim' | 'speed' | 'clipMs'> & { player: Playback };
+
+/** Play, pause and where it is. */
+export function Transport({ player, trim, speed, clipMs }: Readonly<TransportProps>) {
   const { ready, playing, position } = usePlayerState(player);
   const kept = trim.end - trim.start;
   const done = Math.min(1, Math.max(0, (position - trim.start) / kept));

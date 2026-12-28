@@ -36,7 +36,7 @@ function Confirm({ token }: Readonly<{ token: string }>) {
           Sign in with your email and password, and a new link will be sent.
         </p>
         <Button asChild>
-          <Link href="/">Sign in</Link>
+          <Link href="/sign-in">Sign in</Link>
         </Button>
       </SpentLink>
     );

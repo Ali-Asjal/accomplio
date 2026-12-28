@@ -18,7 +18,7 @@ import { tagLength } from '@/domain/goals/tag';
 import { cropAxis, type AspectRatio } from '@/domain/timelapse/timelapse';
 import { drawChoice } from '@/media/render/draw';
 import { loadPageFonts } from '@/media/render/fonts';
-import type { Player } from '@/media/render/player';
+import type { Playback } from '@/media/render/player';
 import type { Extras } from '@/media/render/renderer';
 import { formatClip } from './format';
 import { TrimTab } from './trim-tab';
@@ -52,8 +52,9 @@ const speedMarks = [0.5, 1, 2, 3];
 type EditorTabsProps = {
   edit: Edit;
   extras: Extras;
-  player: Player;
-  url: string;
+  player: Playback;
+  /** The clip's frames side by side, for trimming by. */
+  filmstrip: ReactNode;
   /** The shape of the clip before any edit. */
   recordedIn: AspectRatio;
   onChange: (changes: Partial<Edit>) => void;
@@ -64,7 +65,7 @@ export function EditorTabs({
   edit,
   extras,
   player,
-  url,
+  filmstrip,
   recordedIn,
   onChange,
 }: Readonly<EditorTabsProps>) {
@@ -111,7 +112,7 @@ export function EditorTabs({
     Trim: (
       <TrimTab
         player={player}
-        url={url}
+        filmstrip={filmstrip}
         trim={edit.trim}
         clipMs={clipMs}
         onChange={(trim) => {

@@ -143,3 +143,5 @@ export function createPlayer() {
 }
 
 export type Player = ReturnType<typeof createPlayer>;
+/** What the controls around a clip need of its player. */
+export type Playback = Pick<Player, 'getState' | 'subscribe' | 'seek' | 'play' | 'pause'>;

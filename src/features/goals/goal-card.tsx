@@ -7,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/components/ui/cn';
 import { smallSelectClasses } from '@/components/ui/field';
-import { Progress } from '@/components/ui/progress';
 import type { Goal } from '@/contracts/goals';
 import { goalStatuses } from '@/domain/goals/goal';
 import { milestoneProgress } from '@/domain/goals/progress';
@@ -17,6 +16,7 @@ import { goalColorClasses } from './colors';
 import { DeleteButton, ErrorMessage, MoveButtons } from './controls';
 import { DueDate } from './due-date';
 import { StartButton } from '../sessions/start-button';
+import { goalCard, GoalProgress, GoalSpine, GoalSummary } from './goal-face';
 import { GoalForm } from './goal-form';
 import { MilestoneList } from './milestone-list';
 import { statusLabels } from './status';
@@ -45,7 +45,6 @@ export function GoalCard({ goal, time, place, compact, onCollapse }: Readonly<Go
   const [edited, setEdited] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
   const progress = milestoneProgress(goal.milestones);
-  const finished = progress !== null && progress.completed === progress.total;
 
   function close() {
     setEditing(false);
@@ -69,13 +68,9 @@ export function GoalCard({ goal, time, place, compact, onCollapse }: Readonly<Go
     <Card
       role="article"
       aria-labelledby={titleId}
-      className="relative flex h-full flex-col gap-3 overflow-hidden pl-5 transition-shadow sm:pl-6"
+      className={cn(goalCard, 'h-full transition-shadow')}
     >
-      {/* A spine in the goal's colour, like a bound notebook. */}
-      <span
-        aria-hidden
-        className={cn('absolute inset-y-0 left-0 w-1.5', goalColorClasses[goal.color])}
-      />
+      <GoalSpine color={goal.color} />
       {editing ? (
         <>
           <h2 id={titleId} className="sr-only">
@@ -85,32 +80,17 @@ export function GoalCard({ goal, time, place, compact, onCollapse }: Readonly<Go
         </>
       ) : (
         <div className="flex items-start gap-x-2">
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h2 id={titleId} className="text-lg leading-snug font-semibold wrap-anywhere">
-              {goal.title}
-            </h2>
-            {goal.why && <p className="text-sm wrap-anywhere text-muted-foreground">{goal.why}</p>}
-            {(goal.tag !== null || goal.targetDate !== null || (time && time.total > 0)) && (
-              <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                {goal.tag && (
-                  <span className="rounded-full bg-muted px-2 py-0.5 font-medium">
-                    <span className="sr-only">Tag: </span>
-                    {goal.tag}
-                  </span>
-                )}
-                {goal.targetDate && (
-                  <DueDate word="Target" date={goal.targetDate} done={goal.status === 'ACHIEVED'} />
-                )}
-                {/* Shown for its own sake: only milestones count as progress. */}
-                {time && time.total > 0 && (
-                  <span>
-                    Focused {formatDuration(time.week)} this week, {formatDuration(time.total)} in
-                    total
-                  </span>
-                )}
-              </p>
+          <GoalSummary as="h2" titleId={titleId} title={goal.title} why={goal.why} tag={goal.tag}>
+            {goal.targetDate && (
+              <DueDate word="Target" date={goal.targetDate} done={goal.status === 'ACHIEVED'} />
             )}
-          </div>
+            {/* Shown for its own sake: only milestones count as progress. */}
+            {time && time.total > 0 && (
+              <span>
+                Focused {formatDuration(time.week)} this week, {formatDuration(time.total)} in total
+              </span>
+            )}
+          </GoalSummary>
           <div className="-mt-1 -mr-1 flex items-center">
             {compact ? (
               <ActionMenu name={goal.title} autoFocus={edited}>
@@ -153,27 +133,7 @@ export function GoalCard({ goal, time, place, compact, onCollapse }: Readonly<Go
       )}
 
       {progress && (
-        <div className="flex items-center gap-3">
-          <Progress
-            aria-label={`Progress on ${goal.title}`}
-            value={progress.completed}
-            max={progress.total}
-            parts={progress.total}
-            indicatorClassName={goalColorClasses[goal.color]}
-          />
-          <p
-            className={cn(
-              'shrink-0 text-xs tabular-nums',
-              finished ? 'font-medium text-highlight' : 'text-muted-foreground',
-            )}
-          >
-            {progress.completed} of {progress.total}
-            <span className={cn(compact && 'sr-only')}>
-              {' '}
-              {progress.total === 1 ? 'milestone' : 'milestones'}
-            </span>
-          </p>
-        </div>
+        <GoalProgress title={goal.title} color={goal.color} compact={compact} {...progress} />
       )}
 
       <MilestoneList goal={goal} compact={compact} />

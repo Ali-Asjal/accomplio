@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useRef, type KeyboardEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { moveTrim, type Trim } from '@/domain/timelapse/edit';
 import { drawFilmstrip } from '@/media/render/filmstrip';
-import type { Player } from '@/media/render/player';
+import type { Playback } from '@/media/render/player';
 import { formatClip } from './format';
 import { usePlayerState } from './preview';
 
 type TrimTabProps = {
-  player: Player;
-  url: string;
+  player: Playback;
+  /** The clip's frames side by side, filling the strip. */
+  filmstrip: ReactNode;
   trim: Trim;
   clipMs: number;
   onChange: (trim: Trim) => void;
@@ -17,10 +18,9 @@ type TrimTabProps = {
 
 const percent = (share: number) => `${String(share * 100)}%`;
 
-export function TrimTab({ player, url, trim, clipMs, onChange }: Readonly<TrimTabProps>) {
-  const strip = useRef<HTMLDivElement>(null);
+/** Evenly spaced frames of a clip. */
+export function Filmstrip({ url }: Readonly<{ url: string }>) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const resume = useRef(false);
 
   useEffect(() => {
     const element = canvas.current;
@@ -34,6 +34,12 @@ export function TrimTab({ player, url, trim, clipMs, onChange }: Readonly<TrimTa
       stop.abort();
     };
   }, [url]);
+  return <canvas ref={canvas} aria-hidden className="size-full" />;
+}
+
+export function TrimTab({ player, filmstrip, trim, clipMs, onChange }: Readonly<TrimTabProps>) {
+  const strip = useRef<HTMLDivElement>(null);
+  const resume = useRef(false);
 
   /** Moves an end and shows the frame it now rests on. */
   function move(edge: keyof Trim, to: number) {
@@ -67,14 +73,15 @@ export function TrimTab({ player, url, trim, clipMs, onChange }: Readonly<TrimTa
   return (
     <div className="my-auto flex flex-col gap-3">
       <div ref={strip} className="relative mx-3 h-16 select-none">
-        <canvas
-          ref={canvas}
+        <div
           aria-hidden
-          className="size-full cursor-pointer rounded-lg bg-muted"
+          className="size-full cursor-pointer overflow-hidden rounded-lg bg-muted"
           onPointerDown={(event) => {
             player.seek(shareAt(event));
           }}
-        />
+        >
+          {filmstrip}
+        </div>
         <span
           aria-hidden
           className="pointer-events-none absolute inset-y-0 left-0 rounded-l-lg bg-raised/75"
@@ -141,7 +148,7 @@ export function TrimTab({ player, url, trim, clipMs, onChange }: Readonly<TrimTa
   );
 }
 
-function Playhead({ player }: Readonly<{ player: Player }>) {
+function Playhead({ player }: Readonly<{ player: Playback }>) {
   const { position } = usePlayerState(player);
   return (
     <span

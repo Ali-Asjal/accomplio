@@ -1,11 +1,10 @@
 'use client';
 
-import { ArrowLeft, Clock, Download, RotateCcw } from 'lucide-react';
+import { ArrowLeft, Clock } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppShell } from '@/components/layout/app-shell';
 import { Canvas } from '@/components/layout/canvas';
 import { Button } from '@/components/ui/button';
-import { Progress } from '@/components/ui/progress';
 import type { Session } from '@/contracts/sessions';
 import { formatDuration } from '@/domain/sessions/time';
 import { editedMs, isEdited, uneditedFor, type Edit } from '@/domain/timelapse/edit';
@@ -19,6 +18,7 @@ import { saveFile } from '../save-file';
 import { formatStart } from '../sessions/format';
 import { useTimeFormat } from '../settings/use-clock';
 import { useCleanUp, useFrameBytes, useObjectUrl, useSaveEdit } from './api';
+import { ClipActions, ClipFacts } from './clip-face';
 import { useClips, type SessionFootage } from './clips';
 import { EditorTabs } from './editor-tabs';
 import { formatBytes, formatClip } from './format';
@@ -27,6 +27,7 @@ import { Preview } from './preview';
 import { fewestFrames } from './render-queue';
 import { dateOf, extrasOf, focusedMs, momentsOf } from './text';
 import { useRenderJob, useRenderQueue } from './timelapse-provider';
+import { Filmstrip } from './trim-tab';
 
 type StudioProps = {
   /** `null` once it is known that there is no such session. */
@@ -189,7 +190,7 @@ function Editor({ session, clip: latest, capture }: Readonly<EditorProps>) {
             edit={edit}
             extras={extras}
             player={player}
-            url={url}
+            filmstrip={<Filmstrip url={url} />}
             recordedIn={clip.aspectRatio}
             onChange={change}
           />
@@ -258,56 +259,22 @@ function Actions({ clip, name, exportVideo, onRevert }: Readonly<ActionsProps>) 
     setProgress(null);
   }
 
-  const percent = Math.round((progress ?? 0) * 100);
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex gap-2">
-        <Button
-          variant="outline"
-          className="flex-1"
-          disabled={!exportVideo || progress !== null}
-          onClick={onRevert}
-        >
-          <RotateCcw aria-hidden />
-          Revert
-        </Button>
-        {progress === null ? (
-          <Button className="flex-1" onClick={() => void download()}>
-            <Download aria-hidden />
-            Download
-          </Button>
-        ) : (
-          <Button
-            variant="outline"
-            className="flex-1"
-            onClick={() => {
-              running.current?.abort();
-            }}
-          >
-            Cancel
-          </Button>
-        )}
-      </div>
-      {progress !== null && (
-        <div className="flex items-center gap-3 text-sm text-muted-foreground">
-          <span role="status">Preparing the download…</span>
-          <Progress
-            value={percent}
-            max={100}
-            aria-label="Download progress"
-            className="min-w-0 flex-1"
-          />
-          <span aria-hidden className="tabular-nums">
-            {percent}%
-          </span>
-        </div>
-      )}
+    <ClipActions
+      edited={exportVideo !== null}
+      progress={progress}
+      onRevert={onRevert}
+      onDownload={() => void download()}
+      onCancel={() => {
+        running.current?.abort();
+      }}
+    >
       {problem && (
         <p role="alert" className="text-sm">
           {problems[problem]}
         </p>
       )}
-    </div>
+    </ClipActions>
   );
 }
 
@@ -341,14 +308,7 @@ function Details({
 
   return (
     <section aria-label="Details" className="flex flex-col gap-3 border-t pt-4 text-sm">
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
-        {facts.map(({ name, value }) => (
-          <div key={name} className="contents">
-            <dt className="text-muted-foreground">{name}</dt>
-            <dd className="text-right tabular-nums">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <ClipFacts facts={facts} />
       <div className="-mx-3 flex flex-wrap justify-between gap-2">
         {frameCount > 0 && (
           <DeleteButton

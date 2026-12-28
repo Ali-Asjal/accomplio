@@ -85,7 +85,14 @@ test('the calendar leads the stats', async ({ page }) => {
   const chosen = calendar.locator('[aria-pressed="true"]');
   await expect(summary(page)).toContainText('focused this week');
   await expect(bars(page)).toHaveCount(7);
-  await expect(chosen).toHaveCount(7);
+  // A week that runs over the end of a month has only some of its days in the calendar's one.
+  const today = new Date();
+  const monday = today.getDate() - ((today.getDay() + 6) % 7);
+  const inMonth = Array.from(
+    { length: 7 },
+    (_, day) => new Date(today.getFullYear(), today.getMonth(), monday + day),
+  ).filter((day) => day.getMonth() === today.getMonth());
+  await expect(chosen).toHaveCount(inMonth.length);
 
   // The sample work was last week and this one, which may have begun in another month.
   const worked = calendar.getByRole('button', { name: /focused$/ });

@@ -4,8 +4,8 @@
 
 A web-first focus hub: time blocking, goals with milestones, and private webcam timelapses.
 
-**[Open the live demo](https://intent-eta-steel.vercel.app)** and choose **Continue as guest**. It
-needs no account, and starts with sample goals and a planned week.
+**[See what it does](https://intent-eta-steel.vercel.app)**, then choose **Try Intent** and
+**Continue as guest**. It needs no account, and starts with sample goals and a planned week.
 
 ![A week in the calendar, with planned blocks and the time worked on each](docs/images/calendar.png)
 
@@ -121,3 +121,6 @@ See [`docs/deployment.md`](docs/deployment.md) and [`docs/privacy.md`](docs/priv
 | `npm run test:e2e`         | Browser tests, using an installed Google Chrome   |
 
 The last two need a running, migrated database.
+
+`npm run screens` retakes the pictures on the landing page from the running app, with sample data.
+Run it, beside `npm run dev`, after a change to how those pages look.

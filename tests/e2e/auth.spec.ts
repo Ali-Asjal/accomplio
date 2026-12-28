@@ -8,7 +8,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 test('the app is only open to signed-in visitors', async ({ page }) => {
   for (const path of ['/home', '/today', '/goals', '/sessions']) {
     await page.goto(path);
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/sign-in');
   }
   expect((await page.request.get('/api/v1/goals')).status()).toBe(401);
 });
@@ -22,7 +22,7 @@ const field = (page: Page, name: string) => page.getByRole('textbox', { name, ex
 const violations = async (page: Page) => (await new AxeBuilder({ page }).analyze()).violations;
 
 async function signUp(page: Page, email: string) {
-  await page.goto('/');
+  await page.goto('/sign-in');
   await tab(page, 'Create account').click();
   await field(page, 'Name').fill('Ada Lovelace');
   await field(page, 'Email').fill(email);
@@ -32,7 +32,7 @@ async function signUp(page: Page, email: string) {
 }
 
 async function signIn(page: Page, email: string, secret = password) {
-  await page.goto('/');
+  await page.goto('/sign-in');
   await field(page, 'Email').fill(email);
   await field(page, 'Password').fill(secret);
   await field(page, 'Password').press('Enter');
@@ -53,7 +53,7 @@ async function deleteAccount(page: Page) {
 }
 
 test('the sign-in page has no accessibility violations', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/sign-in');
   expect(await violations(page)).toEqual([]);
 
   await tab(page, 'Create account').click();
@@ -79,7 +79,7 @@ test('an account made with an email address opens on another device', async ({ p
 
   // Someone else on the first device sees none of it.
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
   await createAccount(page, newEmail());
   await page.goto('/goals');
   await expect(page.getByRole('main').getByText(/^Loading/)).toHaveCount(0);
@@ -96,7 +96,7 @@ test('the form says what to put right, and keeps what was typed', async ({ page 
   page.on('request', (request) => {
     if (request.url().includes('/api/auth/')) requests.push(request.url());
   });
-  await page.goto('/');
+  await page.goto('/sign-in');
   await submit(page, 'Sign in').click();
   await expect(field(page, 'Email')).toBeFocused();
   await expect(field(page, 'Email')).toHaveAccessibleDescription('Enter your email address.');
@@ -129,7 +129,7 @@ test('a wrong password is explained, and a taken address only to its owner', asy
   await createAccount(page, email);
   await page.goto('/today');
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
 
   await field(page, 'Email').fill(email);
   await field(page, 'Password').fill('not the password');
@@ -200,7 +200,7 @@ test('a forgotten password can be replaced, which signs out everywhere', async (
   const device = await other.newPage();
   const requests: string[] = [];
   device.on('request', (request) => requests.push(request.url()));
-  await device.goto('/');
+  await device.goto('/sign-in');
   await device.getByRole('link', { name: 'Forgot password?' }).click();
   await expect(device).toHaveURL('/forgot-password');
   await submit(device, 'Send a link').click();
@@ -229,7 +229,7 @@ test('a forgotten password can be replaced, which signs out everywhere', async (
   expect(requests.filter((url) => url.includes(token) || url.includes(email))).toEqual([]);
 
   await page.goto('/today');
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
 
   await device.goto(link);
   await device.reload();
@@ -254,7 +254,7 @@ for (const { name, site, id } of [
   }) => {
     // Stands in for the other site, which these tests never reach.
     await page.route(`${site}/**`, (route) => route.fulfill({ body: 'Who are you?' }));
-    await page.goto('/');
+    await page.goto('/sign-in');
     await page.getByRole('button', { name: `Continue with ${name}` }).click();
     await page.waitForURL(`${site}/**`);
     const asked = new URL(page.url()).searchParams;
@@ -264,7 +264,7 @@ for (const { name, site, id } of [
 
     const answer = new URLSearchParams({ error: 'access_denied', state: asked.get('state') ?? '' });
     await page.goto(`${back}?${answer.toString()}`);
-    await expect(page).toHaveURL('/?error=access_denied');
+    await expect(page).toHaveURL('/sign-in?error=access_denied');
     await expect(page.getByRole('main').getByRole('alert')).toHaveText('Signing in was cancelled.');
     await expect(page.getByRole('button', { name: `Continue with ${name}` })).toBeEnabled();
   });
@@ -284,7 +284,7 @@ test('a guest can sign in and out', async ({ page }) => {
   await expect(sidebar).toContainText('Run 5 km without stopping');
 
   await sidebar.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
   await page.goto('/today');
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/sign-in');
 });

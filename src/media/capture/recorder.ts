@@ -50,7 +50,7 @@ export const idle: RecorderState = {
 };
 
 type Options = {
-  store: FrameStore;
+  store: Pick<FrameStore, 'find' | 'setStatus' | 'noteGap' | 'remove'>;
   source: FrameSource;
   now?: () => number;
   /** Called once the first frame of a session is safely saved. */

@@ -36,6 +36,7 @@ import { useTimeFormat } from '../settings/use-clock';
 import { useGoalChange, type GoalChange } from './api';
 import { DeleteButton, ErrorMessage } from './controls';
 import { DueDate } from './due-date';
+import { MilestoneLabel } from './goal-face';
 
 export function MilestoneList({
   goal,
@@ -340,49 +341,27 @@ function MilestoneRow({
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
-      <label
-        className={cn(
-          'flex min-w-0 flex-1 cursor-pointer gap-x-2.5 text-sm',
-          compact ? 'min-h-9 items-start py-2 pointer-coarse:py-3' : 'basis-48 items-center py-1',
-        )}
+      <MilestoneLabel
+        title={milestone.title}
+        done={done}
+        compact={compact}
+        onChange={(completed) => {
+          onChange({ completed });
+        }}
       >
-        <input
-          type="checkbox"
-          className={cn('size-4', compact && 'mt-0.5')}
-          checked={done}
-          onChange={(event) => {
-            onChange({ completed: event.target.checked });
-          }}
-        />
-        <span
-          className={cn(
-            'flex min-w-0 flex-1',
-            compact ? 'flex-col gap-0.5' : 'flex-wrap items-center gap-x-3',
-          )}
-        >
-          <span
-            className={cn(
-              'min-w-0 wrap-anywhere transition-colors',
-              !compact && 'flex-1 basis-32',
-              done && 'text-muted-foreground line-through',
+        {(milestone.dueDate ?? (milestone.next && !done)) && (
+          <>
+            {milestone.dueDate && <DueDate word="Due" date={milestone.dueDate} done={done} />}
+            {milestone.next && !done && (
+              <span className="shrink-0 text-xs text-muted-foreground">
+                Planned {dayFormat.format(milestone.next.date)}
+                {milestone.next.startMinute !== null &&
+                  `, ${formatTime(milestone.next.startMinute)}`}
+              </span>
             )}
-          >
-            {milestone.title}
-          </span>
-          {(milestone.dueDate ?? (milestone.next && !done)) && (
-            <span className="flex flex-wrap gap-x-3">
-              {milestone.dueDate && <DueDate word="Due" date={milestone.dueDate} done={done} />}
-              {milestone.next && !done && (
-                <span className="shrink-0 text-xs text-muted-foreground">
-                  Planned {dayFormat.format(milestone.next.date)}
-                  {milestone.next.startMinute !== null &&
-                    `, ${formatTime(milestone.next.startMinute)}`}
-                </span>
-              )}
-            </span>
-          )}
-        </span>
-      </label>
+          </>
+        )}
+      </MilestoneLabel>
       {compact ? (
         <ActionMenu name={milestone.title} autoFocus={edited}>
           {(close) => (

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 import type { Session } from '@/contracts/sessions';
-import { isResting, isTicking, readingOf, stateText, timerText } from './timer-words';
+import { readingOf } from './api';
+import { isResting, isTicking, stateText, timerText } from './timer-words';
 import { useTicker } from './use-ticker';
 
 /** Shows the running session in the browser tab, so that it can be followed from elsewhere. */

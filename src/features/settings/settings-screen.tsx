@@ -23,7 +23,7 @@ import { downloadSessions } from '../sessions/export';
 import { LengthPicker } from '../sessions/length-picker';
 import { ConnectedAccounts } from './connected-accounts';
 import { views } from '../schedule/view-picker';
-import { timerLabels } from '../sessions/timer-picker';
+import { timerLabels } from '../sessions/timer-modes';
 import { useSessionLength, useShowSessions, useTimerMode, useTimerSound } from './preferences';
 import { useClock } from './use-clock';
 import { useTheme } from './use-theme';

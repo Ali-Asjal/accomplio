@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
   },
   devIndicators: false,
+  // Pictures of the app are mostly small words, which the usual 75 smudges.
+  images: { qualities: [75, 90] },
   poweredByHeader: false,
   reactStrictMode: true,
   headers: () =>

@@ -7,10 +7,11 @@ import { fieldClasses } from '@/components/ui/field';
 import { Label } from '@/components/ui/label';
 import type { Session } from '@/contracts/sessions';
 import { roundsDone } from '@/domain/sessions/pomodoro';
-import { activeMs, formatDuration } from '@/domain/sessions/time';
+import { activeMs } from '@/domain/sessions/time';
 import { useGoalChange, useGoals } from '../goals/api';
 import { JobStatus } from '../timelapse/job-status';
 import { segmentsOf, useSessionChange } from './api';
+import { SessionTotal } from './session-face';
 import { dockButtonId } from './session-provider';
 
 type WrapUpProps = { session: Session | null; onClose: () => void };
@@ -78,16 +79,12 @@ function WrapUpForm({ session, onClose }: { session: Session; onClose: () => voi
         onClose();
       }}
     >
-      <div>
-        <p className="text-5xl font-semibold tracking-[-0.04em]">{formatDuration(focused)}</p>
-        <p className="text-sm wrap-anywhere text-muted-foreground">
-          {session.plannedMinutes !== null &&
-            `of ${formatDuration(session.plannedMinutes * 60_000)} planned · `}
-          {session.pomodoro &&
-            `${roundsText(roundsDone(segmentsOf(session), session.pomodoro, 0))} · `}
-          {session.title}
-        </p>
-      </div>
+      <SessionTotal
+        title={session.title}
+        focusedMs={focused}
+        plannedMinutes={session.plannedMinutes}
+        rounds={session.pomodoro && roundsDone(segmentsOf(session), session.pomodoro, 0)}
+      />
       <JobStatus sessionId={session.id} />
       {milestone?.completedAt === null && (
         <label className="flex items-start gap-2 text-sm">
@@ -122,5 +119,3 @@ function WrapUpForm({ session, onClose }: { session: Session; onClose: () => voi
     </form>
   );
 }
-
-const roundsText = (rounds: number) => `${String(rounds)} ${rounds === 1 ? 'round' : 'rounds'}`;

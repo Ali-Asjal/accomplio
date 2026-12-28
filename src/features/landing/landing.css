@@ -1,0 +1,151 @@
+/*
+ * What only the landing page needs. Colours, type and corners come from `themes.css` and
+ * `globals.css`. Motion here follows the visitor's own scrolling, or plays once when the page opens,
+ * and none of it runs for people who ask for less.
+ */
+
+/* Nothing on the page may widen it: hour lines and pictures run off its edges on purpose. */
+.landing {
+  overflow-x: clip;
+}
+
+.landing [id] {
+  scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * One picture for each theme, of which one shows. The others are lazy, so a browser never fetches
+ * them until the theme changes.
+ */
+.shot-light,
+.shot-grey {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .shot-dark {
+    display: none;
+  }
+
+  :root:not([data-theme]) .shot-light {
+    display: block;
+  }
+}
+
+:root[data-theme='light'] .shot-dark,
+:root[data-theme='grey'] .shot-dark {
+  display: none;
+}
+
+:root[data-theme='light'] .shot-light,
+:root[data-theme='grey'] .shot-grey {
+  display: block;
+}
+
+/* The light along the top of the dock, here along the top of a window. */
+.landing-lit {
+  height: 1.5px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--primary) 30%,
+    var(--primary) 70%,
+    transparent
+  );
+}
+
+/* Runs on to the right edge of the window. Measured by the page, which leaves out its scrollbar. */
+@media (min-width: 64rem) {
+  .landing-bleed {
+    --bleed: calc(max(0rem, (100cqw - 90rem) / 2) + 3rem);
+
+    width: calc(100% + var(--bleed));
+    margin-right: calc(var(--bleed) * -1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-headline > span > span {
+    animation: landing-headline 900ms var(--ease-smooth) backwards;
+  }
+
+  .landing-headline > span:nth-child(2) > span {
+    animation-delay: 90ms;
+  }
+
+  .landing-stop {
+    animation: landing-stop 700ms 720ms var(--ease-spring) backwards;
+  }
+
+  .landing-window {
+    animation: landing-window 900ms 160ms var(--ease-smooth) backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* A new hour: its line is drawn across the page. */
+    .landing-hour {
+      animation: landing-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    /* The dock coming up at the end. */
+    .landing-rise {
+      animation: landing-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* The header sits on the page until the page moves under it. */
+    .landing-header {
+      animation: landing-header linear both;
+      animation-timeline: scroll();
+      animation-range: 0 6rem;
+    }
+  }
+}
+
+@keyframes landing-headline {
+  from {
+    translate: 0 105%;
+  }
+}
+
+@keyframes landing-stop {
+  from {
+    scale: 0;
+    rotate: -90deg;
+  }
+}
+
+@keyframes landing-window {
+  from {
+    opacity: 0;
+    translate: 0 3rem;
+  }
+}
+
+@keyframes landing-draw {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    translate: 0 45%;
+  }
+}
+
+@keyframes landing-header {
+  from {
+    border-color: transparent;
+    background: transparent;
+  }
+}

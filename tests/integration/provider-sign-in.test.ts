@@ -64,7 +64,7 @@ describe('signing in through another site', () => {
       await signUp(person.email);
       const { response, to } = await visit(provider, person);
 
-      expect(to).toBe('/?error=account_not_linked');
+      expect(to).toBe('/sign-in?error=account_not_linked');
       expect(cookiesOf(response)).not.toContain('session_token');
       expect(await accountsOf(person.email)).toEqual(['credential']);
     },
@@ -85,7 +85,7 @@ describe('signing in through another site', () => {
     await visit('google', person);
     const impostor = { ...person, id: crypto.randomUUID(), verified: false };
 
-    expect((await visit('github', impostor)).to).toBe('/?error=account_not_linked');
+    expect((await visit('github', impostor)).to).toBe('/sign-in?error=account_not_linked');
     expect(await accountsOf(person.email)).toEqual(['google']);
   });
 });
