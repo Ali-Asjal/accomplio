@@ -60,16 +60,3 @@ export function Tour({ pictures }: Readonly<{ pictures: Pictures }>) {
     </>
   );
 }
-
-/** The app open at the sessions it keeps. */
-export function LookBack({ pictures }: Readonly<{ pictures: Pictures }>) {
-  const [screen, setScreen] = useState<Screen>('gallery');
-  return (
-    <AppWindow
-      label="Finished sessions in Intent"
-      pictures={pictures}
-      screen={screen}
-      onScreen={setScreen}
-    />
-  );
-}

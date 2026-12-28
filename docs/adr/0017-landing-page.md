@@ -25,7 +25,7 @@ seen Intent had to make an account, or a guest's, to find out what it was.
   app's too, with no camera behind it.
 - **Pictures work where the app does.** The rest is pictures of the running app, taken by
   `npm run screens` with sample data. Its buttons for changing place and view have working ones over
-  them, at positions the script measures, and a working dock stands at the foot. So nothing has to be
+  them, at positions the script measures, and in the tour a working dock stands at the foot. So nothing has to be
   repeated beside a picture to make it answer.
 - **Pictures exist for each theme.** All three are in the page and hidden ones are lazy, so a browser
   fetches only the one that shows, without waiting for a script.

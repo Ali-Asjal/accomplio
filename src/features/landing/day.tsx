@@ -1,6 +1,7 @@
 import { CameraOff, HardDrive, MicOff } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { SessionsWindow } from './app-window';
 import { Chapter } from './chapter';
 import { DayProvider } from './day-state';
 import { Film } from './film';
@@ -10,7 +11,6 @@ import { pictures } from './pictures';
 import { PlanDemo } from './plan-demo';
 import { SessionDemo } from './session-demo';
 import { StudioDemo } from './studio-demo';
-import { LookBack } from './tour';
 
 const promises: { Icon: typeof CameraOff; title: string; text: ReactNode }[] = [
   {
@@ -175,7 +175,7 @@ export function Day() {
             className="sm:pb-28"
           >
             <div className="mt-10 sm:mt-12">
-              <LookBack pictures={pictures} />
+              <SessionsWindow label="Finished sessions in Intent" pictures={pictures} />
             </div>
           </Chapter>
         </div>

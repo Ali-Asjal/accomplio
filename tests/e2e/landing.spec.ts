@@ -282,6 +282,17 @@ test('the finished sessions change view with the buttons in the picture', async 
   await showsPicture(window, /^Stats for December/);
   await window.getByRole('button', { name: 'Gallery' }).press('Enter');
   await showsPicture(window, /^The gallery of finished sessions/);
+
+  // Nothing else in it answers. The tour below is for that.
+  const live = window.locator('button:visible:not([inert] *)');
+  await expect(live).toHaveCount(2);
+  const foot = await window.boundingBox();
+  await page.mouse.click(
+    (foot?.x ?? 0) + (foot?.width ?? 0) * 0.6,
+    (foot?.y ?? 0) + (foot?.height ?? 0) - 15,
+  );
+  await expect(window.getByRole('heading')).toHaveCount(0);
+  await expect(window.locator('[data-raised="true"]')).toHaveCount(0);
 });
 
 test('each part of the app can be reached by its name and from inside the picture', async ({
@@ -308,7 +319,7 @@ test('each part of the app can be reached by its name and from inside the pictur
 test('the dock in the picture runs a session', async ({ page }) => {
   await page.goto('/');
   const window = page.getByRole('group', { name: 'Intent, to look around in' });
-  const dock = window.getByRole('region', { name: /^Focus session/ });
+  const dock = window.getByRole('region', { name: 'Focus session' });
   await dock.getByRole('button', { name: /session controls/i }).click();
   await expect(dock).toContainText('Focused today: 1h 18m of 3h planned');
   await dock.getByRole('button', { name: 'Start session', exact: true }).click();

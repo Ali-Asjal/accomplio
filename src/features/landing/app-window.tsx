@@ -1,7 +1,15 @@
 'use client';
 
 import { Minimize2, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { modes } from '@/components/layout/modes';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
@@ -25,6 +33,9 @@ export const screenOf = (place: Place): Screen => (place === 'sessions' ? 'galle
 
 /** What the sample account had done by the time in the pictures, and had planned for that day. */
 const sampleDay = { focusedMs: 78 * 60_000, plannedMinutes: 180 };
+
+const frame =
+  'relative mx-auto max-w-[24rem] overflow-hidden rounded-2xl border bg-background shadow-float sm:max-w-none';
 
 type AppWindowProps = {
   label: string;
@@ -74,11 +85,7 @@ function Contents({ label, pictures, screen, onScreen }: Readonly<AppWindowProps
   };
 
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="relative mx-auto max-w-[24rem] overflow-hidden rounded-2xl border bg-background shadow-float sm:max-w-none"
-    >
+    <div role="group" aria-label={label} className={frame}>
       {pictures[screen]}
       <div inert={covered}>
         {modes.map((mode) => (
@@ -93,30 +100,10 @@ function Contents({ label, pictures, screen, onScreen }: Readonly<AppWindowProps
             }}
           />
         ))}
-        {placeOf(screen) === 'sessions' &&
-          (['gallery', 'stats'] as const).flatMap((view) =>
-            (['wide', 'phone'] as const).map((size) => (
-              <Spot
-                key={`${view} ${size}`}
-                name={view === 'gallery' ? 'Gallery' : 'Stats'}
-                at={spots[size][view]}
-                pressed={screen === view}
-                className={
-                  size === 'wide' ? 'rounded-t-md max-sm:hidden' : 'rounded-t-md sm:hidden'
-                }
-                onPress={() => {
-                  onScreen(view);
-                }}
-              />
-            )),
-          )}
-        <div
-          className="@container/main pointer-events-none absolute inset-y-0 right-0 left-0 sm:left-(--main)"
-          style={{ '--main': `${String(screen === 'home' ? 0 : spots.wide.main)}%` } as object}
-        >
+        {placeOf(screen) === 'sessions' && <ViewSpots screen={screen} onScreen={onScreen} />}
+        <DockPlace screen={screen}>
           <DockFace
-            // There is more than one of these windows on the page.
-            label={`Focus session, ${label}`}
+            label="Focus session"
             timer={
               stage === 'running'
                 ? {
@@ -147,7 +134,7 @@ function Contents({ label, pictures, screen, onScreen }: Readonly<AppWindowProps
               setMinimised(false);
             }}
           />
-        </div>
+        </DockPlace>
       </div>
 
       {stage === 'running' && !minimised && (
@@ -173,6 +160,7 @@ function Contents({ label, pictures, screen, onScreen }: Readonly<AppWindowProps
           <SessionView
             as="h3"
             demo={demo}
+            // The session further up the page has one too.
             cameraLabel={`Timelapse, ${label}`}
             tight
             title={title}
@@ -239,6 +227,63 @@ function Contents({ label, pictures, screen, onScreen }: Readonly<AppWindowProps
     </div>
   );
 }
+
+type SessionsWindowProps = Pick<AppWindowProps, 'label' | 'pictures'>;
+
+/** The finished sessions, where the only thing to do is to change how they are looked at. */
+export function SessionsWindow({ label, pictures }: Readonly<SessionsWindowProps>) {
+  const [screen, setScreen] = useState<Screen>('gallery');
+  const nothing = () => undefined;
+  return (
+    <div role="group" aria-label={label} className={frame}>
+      {pictures[screen]}
+      <ViewSpots screen={screen} onScreen={setScreen} />
+      {/* Only part of the picture here. */}
+      <div inert aria-hidden>
+        <DockPlace screen={screen}>
+          <DockFace
+            label="Focus session"
+            timer={null}
+            ready
+            {...sampleDay}
+            current="sessions"
+            tab={(_mode, _isCurrent, content) => <span>{content}</span>}
+            onStart={nothing}
+            onShow={nothing}
+          />
+        </DockPlace>
+      </div>
+    </div>
+  );
+}
+
+/** The buttons that change between the gallery and the stats, on wide pictures and narrow ones. */
+function ViewSpots({ screen, onScreen }: Readonly<Pick<AppWindowProps, 'screen' | 'onScreen'>>) {
+  return (['gallery', 'stats'] as const).flatMap((view) =>
+    (['wide', 'phone'] as const).map((size) => (
+      <Spot
+        key={`${view} ${size}`}
+        name={view === 'gallery' ? 'Gallery' : 'Stats'}
+        at={spots[size][view]}
+        pressed={screen === view}
+        className={cn('rounded-t-md', size === 'wide' ? 'max-sm:hidden' : 'sm:hidden')}
+        onPress={() => {
+          onScreen(view);
+        }}
+      />
+    )),
+  );
+}
+
+/** The foot of the picture's main part, which is where the app has its dock. */
+const DockPlace = ({ screen, children }: Readonly<{ screen: Screen; children: ReactNode }>) => (
+  <div
+    className="@container/main pointer-events-none absolute inset-y-0 right-0 left-0 sm:left-(--main)"
+    style={{ '--main': `${String(screen === 'home' ? 0 : spots.wide.main)}%` } as CSSProperties}
+  >
+    {children}
+  </div>
+);
 
 type SpotProps = {
   name: string;
