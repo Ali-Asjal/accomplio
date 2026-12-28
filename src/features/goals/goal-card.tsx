@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/components/ui/cn';
 import { smallSelectClasses } from '@/components/ui/field';
 import type { Goal } from '@/contracts/goals';
+import { keptDays } from '@/domain/goals/deleted';
 import { goalStatuses } from '@/domain/goals/goal';
 import { milestoneProgress } from '@/domain/goals/progress';
 import { formatDuration } from '@/domain/sessions/time';
@@ -57,7 +58,7 @@ export function GoalCard({ goal, time, place, compact, onCollapse }: Readonly<Go
       inMenu={compact}
       label={compact ? 'Delete goal' : undefined}
       name={goal.title}
-      question="Delete this goal, its milestones and their calendar entries?"
+      question={`Delete this goal, its milestones and their calendar entries? You can restore them from Settings for ${String(keptDays)} days.`}
       onDelete={() => {
         change.mutate({ method: 'DELETE', path: `/goals/${goal.id}` });
       }}

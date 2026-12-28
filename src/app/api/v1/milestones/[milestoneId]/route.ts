@@ -1,6 +1,7 @@
 import { updateMilestoneSchema } from '@/contracts/goals';
 import { apiRoute, noContent, readBody } from '@/server/api/http';
-import { deleteMilestone, updateMilestone } from '@/server/services/goals';
+import { deleteMilestone } from '@/server/services/deleted';
+import { updateMilestone } from '@/server/services/goals';
 
 type Params = { milestoneId: string };
 

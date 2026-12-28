@@ -21,6 +21,8 @@ A web-first focus hub: time blocking, goals with milestones, and private webcam 
   studio. Recording needs a current Chrome or Edge on a computer. Everything else works in other
   browsers.
 - **Look back:** stats by day, tag and goal, and a history to filter and export.
+- **Change your mind:** a deleted goal or milestone can be restored for 30 days, with what was planned
+  for it.
 
 ![Goals with their milestones, due dates and focused time](docs/images/goals.png)
 

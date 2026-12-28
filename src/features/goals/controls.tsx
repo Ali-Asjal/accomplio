@@ -74,7 +74,8 @@ export function DeleteButton({
         variant="remove"
         size={iconOnly ? 'icon' : 'sm'}
         className={cn(iconOnly && 'size-8', inMenu && [actionClasses, 'text-alert'])}
-        aria-label={label === 'Delete goal' ? `Delete goal: ${name}` : `Delete ${name}`}
+        // Begins with the words on it, which is what speech control listens for.
+        aria-label={`Delete ${name}`.startsWith(label) ? `Delete ${name}` : `${label}: ${name}`}
         autoFocus={cancelled}
         onClick={() => {
           setAsking(true);
@@ -94,20 +95,23 @@ export function DeleteButton({
       className={cn('flex flex-wrap items-center gap-2', inMenu && 'px-2.5 py-2')}
     >
       <span className="text-sm">{question}</span>
-      <Button
-        variant="outline"
-        size="sm"
-        autoFocus
-        onClick={() => {
-          setCancelled(true);
-          setAsking(false);
-        }}
-      >
-        Cancel
-      </Button>
-      <Button variant="danger" size="sm" onClick={onDelete}>
-        Delete
-      </Button>
+      {/* Never one without the other on a line. */}
+      <span className="flex gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          autoFocus
+          onClick={() => {
+            setCancelled(true);
+            setAsking(false);
+          }}
+        >
+          Cancel
+        </Button>
+        <Button variant="danger" size="sm" onClick={onDelete}>
+          Delete
+        </Button>
+      </span>
     </div>
   );
 }

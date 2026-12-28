@@ -110,6 +110,7 @@ for (const { name, width, height, touch: hasTouch } of sizes) {
         '/sessions?view=stats',
         '/settings',
         '/settings/history',
+        '/settings/deleted',
       ]) {
         await page.goto(path);
         await expect(page.getByRole('main').getByText(/^Loading/)).toHaveCount(0);

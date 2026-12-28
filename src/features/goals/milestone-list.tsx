@@ -28,6 +28,7 @@ import { cn } from '@/components/ui/cn';
 import { Input } from '@/components/ui/input';
 import { Tooltip } from '@/components/ui/tooltip';
 import type { Goal, Milestone } from '@/contracts/goals';
+import { keptDays } from '@/domain/goals/deleted';
 import { moveId, sortByIds } from '@/domain/goals/order';
 import { AddToCalendar } from '../schedule/add-to-calendar';
 import { dayFormat } from '../schedule/format';
@@ -280,7 +281,7 @@ function MilestoneRow({
       iconOnly={!inMenu}
       inMenu={inMenu}
       name={milestone.title}
-      question="Delete this milestone and its calendar entries?"
+      question={`Delete this milestone and its calendar entries? You can restore it from Settings for ${String(keptDays)} days.`}
       onDelete={onDelete}
     />
   );

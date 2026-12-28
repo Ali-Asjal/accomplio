@@ -39,6 +39,15 @@ export const accountExportSchema = z.object({
   sessions: z.array(sessionSchema),
   /** Details only. The videos themselves are in the browser that made them. */
   timelapses: z.array(timelapseSchema),
+  /** Goals and milestones that can still be brought back, with what was deleted along with them. */
+  deleted: z.array(
+    z.object({
+      kind: z.enum(['GOAL', 'MILESTONE']),
+      title: z.string(),
+      deletedAt: time,
+      content: z.unknown(),
+    }),
+  ),
 });
 
 export type AccountExport = z.infer<typeof accountExportSchema>;

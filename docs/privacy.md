@@ -12,4 +12,5 @@ Change that page, and the date on it, in the same pull request as anything that 
 - what is logged
 
 A guest account is deleted once it is a day old. The clean-up runs once a day, so it can take up to
-two days. The same clean-up deletes expired sign-ins and old rate limits.
+two days. The same clean-up deletes expired sign-ins, old rate limits, and
+deleted goals and milestones whose 30 days are up.

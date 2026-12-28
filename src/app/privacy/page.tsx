@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 /** Change this along with the words below. */
-const updated = '25 December 2026';
+const updated = '28 December 2026';
 
 /** What is kept, and for how long. */
 const kept: { what: string; how: string }[] = [
@@ -38,6 +38,10 @@ const kept: { what: string; how: string }[] = [
   {
     what: 'Your goals, milestones, calendar and sessions',
     how: 'Kept until you delete them or your account.',
+  },
+  {
+    what: 'Goals and milestones you delete, with their calendar entries',
+    how: 'Kept for 30 days so that you can bring them back, unless you delete them for good in Settings.',
   },
   {
     what: 'Details of your timelapses, such as their length and size',
