@@ -53,7 +53,7 @@ test('events and tasks can be added straight from the grid, and tasks ticked off
   await page.mouse.click(spot.x, spot.y);
   await quickAdd.getByRole('button', { name: 'Task' }).click();
   await quickAdd.getByLabel('Title').fill('Write the docs');
-  await quickAdd.getByLabel('Goal').selectOption('Ship a portfolio project');
+  await quickAdd.getByLabel('Goal').selectOption('Pass my final exams');
   await quickAdd.getByRole('radio', { name: 'Orange' }).check();
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await quickAdd.getByRole('button', { name: 'Save' }).click();
@@ -332,19 +332,19 @@ test('a goal leaves only its own entries behind when deleted', async ({ page }) 
   const quickAdd = page.getByRole('dialog', { name: 'Quick add' });
   await quickAdd.getByRole('button', { name: 'Task' }).click();
   await quickAdd.getByLabel('Title').fill('Stretch');
-  await quickAdd.getByLabel('Goal').selectOption('Run a 10K');
+  await quickAdd.getByLabel('Goal').selectOption('Run a marathon');
   await quickAdd.getByRole('button', { name: 'Save' }).click();
   await expect(blockNamed(page, 'Stretch')).toBeVisible();
 
   await page.getByRole('link', { name: 'Goals' }).click();
-  await page.getByRole('button', { name: 'Delete Run a 10K' }).click();
+  await page.getByRole('button', { name: 'Delete Run a marathon' }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).last().click();
-  await expect(page.getByRole('article', { name: 'Run a 10K' })).toHaveCount(0);
+  await expect(page.getByRole('article', { name: 'Run a marathon' })).toHaveCount(0);
 
   await page.getByRole('link', { name: 'Calendar' }).click();
   await expect(page.getByRole('heading', { level: 1, name: /\d/ })).toBeVisible();
   await expect(blockNamed(page, 'Stretch')).toHaveCount(0);
-  await expect(page.getByRole('complementary')).not.toContainText('Run 5 km');
+  await expect(page.getByRole('complementary')).not.toContainText('Run 10 km');
 });
 
 test('a new block shows even if its calendar was switched off', async ({ page }) => {
@@ -373,7 +373,7 @@ test('calendars can be switched off, and the choice is remembered', async ({ pag
 
 test('the sidebar adds blocks, jumps to dates and follows the Horizon', async ({ page }) => {
   const sidebar = page.getByRole('complementary', { name: 'Sidebar' });
-  await expect(sidebar.getByRole('list', { name: 'Later' })).toContainText('Run 5 km');
+  await expect(sidebar.getByRole('list', { name: 'Later' })).toContainText('Run 10 km');
   await sidebar.getByRole('button', { name: 'New block' }).click();
   const dialog = page.getByRole('dialog', { name: 'New block' });
   await dialog.getByLabel('Title').fill('Demo day');

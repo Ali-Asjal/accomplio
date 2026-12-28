@@ -135,7 +135,7 @@ test('the calendar leads the stats', async ({ page }) => {
   await expect(bars(page)).toHaveCount(24);
   await expect(chosen).toHaveCount(1);
   await bests.getByRole('button', { name: /^Longest session/ }).click();
-  await expect(page.getByRole('dialog', { name: 'Portfolio project' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Study for exams' })).toBeVisible();
 });
 
 test('the history can be narrowed to a range of dates', async ({ page }) => {
@@ -143,7 +143,7 @@ test('the history can be narrowed to a range of dates', async ({ page }) => {
   await page.goto('/settings/history');
   const entries = page
     .getByRole('list', { name: 'Completed sessions' })
-    .getByRole('button', { name: /^Portfolio project/ });
+    .getByRole('button', { name: /^Study for exams/ });
   await expect(entries).not.toHaveCount(0);
   const everything = await entries.count();
   const filters = sidebar(page);

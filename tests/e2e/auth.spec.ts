@@ -281,7 +281,7 @@ test('a guest can sign in and out', async ({ page }) => {
   await continueAsGuest(page);
   const sidebar = page.getByRole('complementary', { name: 'Sidebar' });
   await expect(sidebar).toContainText('Guest');
-  await expect(sidebar).toContainText('Run 5 km without stopping');
+  await expect(sidebar).toContainText('Run 10 km without stopping');
 
   await sidebar.getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL('/sign-in');

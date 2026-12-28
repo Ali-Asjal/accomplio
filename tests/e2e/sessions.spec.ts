@@ -117,7 +117,7 @@ test('a finished repeating task leaves the days after it', async ({ page }) => {
   const form = page.getByRole('dialog', { name: 'New block' });
   await form.getByLabel('Type').selectOption('TASK');
   await form.getByLabel('Title').fill('Read a chapter');
-  await form.getByRole('combobox', { name: 'Goal' }).selectOption({ label: 'Run a 10K' });
+  await form.getByRole('combobox', { name: 'Goal' }).selectOption({ label: 'Run a marathon' });
   await form.getByLabel('Repeat').selectOption('daily');
   await form.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(form).toBeHidden();
@@ -147,9 +147,9 @@ test('a discarded session is not kept', async ({ page }) => {
 
 test('a session can be started from a goal and from a block', async ({ page }) => {
   await page.goto('/goals');
-  await page.getByRole('button', { name: 'Start session for Run a 10K' }).click();
+  await page.getByRole('button', { name: 'Start session for Run a marathon' }).click();
   await timerOnly(page);
-  const goalView = focusView(page, 'Run a 10K');
+  const goalView = focusView(page, 'Run a marathon');
   await finish(page);
   await expect(goalView).toBeHidden();
 
@@ -198,12 +198,12 @@ test('a finished session can be renamed, started again and deleted', async ({ pa
   await page.getByRole('button', { name: /^Rough name/ }).click();
   const details = page.getByRole('dialog', { name: 'Rough name' });
   await details.getByLabel('Title').fill('Better name');
-  await details.getByLabel('Goal').selectOption({ label: 'Run a 10K' });
+  await details.getByLabel('Goal').selectOption({ label: 'Run a marathon' });
   await details.getByRole('button', { name: 'Save changes' }).click();
 
   const done = page.getByRole('list', { name: 'Completed sessions' });
   await expect(done).toContainText('Better name');
-  await expect(done).toContainText('Run a 10K');
+  await expect(done).toContainText('Run a marathon');
 
   await page.getByRole('button', { name: 'Better name' }).click();
   await page.getByRole('button', { name: 'Start again' }).click();

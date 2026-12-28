@@ -17,24 +17,24 @@ export async function addSampleData(userId: string, timeZone?: string | null, no
 
   const goals = [
     {
-      title: 'Ship a portfolio project',
-      why: 'Show what I can build from start to finish.',
+      title: 'Pass my final exams',
+      why: 'Get the grades I need.',
       color: 'indigo',
-      tag: 'Business',
+      tag: 'Academics',
       targetDate: inDays(60),
       milestones: [
-        { title: 'Sketch the main screens', completedAt: new Date(now) },
-        { title: 'Build the first working version', dueDate: inDays(14) },
-        { title: 'Put it online', dueDate: inDays(45) },
+        { title: 'Make a study plan', completedAt: new Date(now) },
+        { title: 'Study chapters 1 to 5', dueDate: inDays(14) },
+        { title: 'Take a practice test', dueDate: inDays(45) },
       ],
     },
     {
-      title: 'Run a 10K',
-      why: 'More energy during the week.',
+      title: 'Run a marathon',
+      why: 'Get fit, one run at a time.',
       color: 'teal',
       tag: 'Health',
-      targetDate: inDays(90),
-      milestones: [{ title: 'Run 5 km without stopping', dueDate: inDays(30) }],
+      targetDate: inDays(180),
+      milestones: [{ title: 'Run 10 km without stopping', dueDate: inDays(30) }],
     },
   ];
 
@@ -55,21 +55,21 @@ export async function addSampleData(userId: string, timeZone?: string | null, no
     ids.push(id);
   }
 
-  const [project, running] = ids;
-  if (zone && project && running) await addSampleWeek(userId, { project, running }, zone, now);
+  const [exams, running] = ids;
+  if (zone && exams && running) await addSampleWeek(userId, { exams, running }, zone, now);
 }
 
 /** When each day's deep work really began and how long it lasted, by how many days ago it was. */
 const worked = [
-  { late: 4, minutes: 78, note: 'Got the data model down. The API is next.' },
+  { late: 4, minutes: 78, note: 'Finished chapter 2. Chapter 3 is next.' },
   { late: 0, minutes: 90, note: null },
-  { late: 12, minutes: 52, note: 'Slow start, but the login works.' },
+  { late: 12, minutes: 52, note: 'Slow start, but chapter 1 makes sense now.' },
 ] as const;
 
 /** Last week and this one: deep work most mornings, a run twice a week, and one day missed. */
 async function addSampleWeek(
   userId: string,
-  goals: { project: string; running: string },
+  goals: { exams: string; running: string },
   timeZone: string,
   now: number,
 ) {
@@ -81,9 +81,9 @@ async function addSampleWeek(
     data: {
       ...plan,
       userId,
-      title: 'Portfolio project',
+      title: 'Study for exams',
       kind: 'DEEP_WORK',
-      goalId: goals.project,
+      goalId: goals.exams,
       weekdays: [1, 2, 3, 4, 5],
       startsOn: toDate(monday),
     },
@@ -108,9 +108,9 @@ async function addSampleWeek(
     await db().timeBlock.create({
       data: {
         userId,
-        title: 'Write the project README',
+        title: 'Review my class notes',
         kind: 'DEEP_WORK',
-        goalId: goals.project,
+        goalId: goals.exams,
         localDate: toDate(today),
         startMinute: later,
         durationMin: 60,
@@ -135,7 +135,7 @@ async function addSampleWeek(
     await db().focusSession.create({
       data: {
         id: crypto.randomUUID(),
-        title: 'Portfolio project',
+        title: 'Study for exams',
         status: 'COMPLETED',
         startedAt,
         endedAt,
@@ -144,14 +144,14 @@ async function addSampleWeek(
         reflection: index < worked.length ? note : null,
         segments: { create: { startedAt, endedAt } },
         user: { connect: { id: userId } },
-        goal: { connect: { id: goals.project } },
+        goal: { connect: { id: goals.exams } },
         timeBlock: {
           create: {
             ...plan,
             userId,
-            title: 'Portfolio project',
+            title: 'Study for exams',
             kind: 'DEEP_WORK',
-            goalId: goals.project,
+            goalId: goals.exams,
             seriesId,
             occurrenceDate: toDate(date),
             localDate: toDate(date),

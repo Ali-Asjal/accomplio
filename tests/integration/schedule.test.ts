@@ -339,7 +339,7 @@ describe('the next planned day of a milestone', () => {
     const nextOn = async (today: string) => {
       const response = await read(getGoals, guest, `/goals?today=${today}`);
       const { goals } = goalListSchema.parse(await response.json());
-      return goals[0]?.milestones.find((one) => one.title === 'Put it online');
+      return goals[0]?.milestones.find((one) => one.title === 'Take a practice test');
     };
     const milestoneId = (await nextOn('2026-12-22'))?.id;
     expect((await nextOn('2026-12-22'))?.next).toBeNull();
@@ -619,11 +619,11 @@ describe('horizon', () => {
     const later = horizon.later.map((item) => `${item.type} ${item.title}`);
 
     expect(later).toContain('block Demo day');
-    expect(later).toContain('goal Run a 10K');
-    expect(later).toContain('milestone Put it online');
+    expect(later).toContain('goal Run a marathon');
+    expect(later).toContain('milestone Take a practice test');
     expect(later).not.toContain('block Ordinary');
     expect(later).not.toContain('block Someone else’s');
-    expect(later).not.toContain('milestone Sketch the main screens');
+    expect(later).not.toContain('milestone Make a study plan');
   });
 
   it('leaves out a goal that is deleted while it is being read', async () => {

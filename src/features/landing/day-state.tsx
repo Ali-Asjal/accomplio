@@ -11,31 +11,31 @@ export type When = Pick<Item, 'startMinute' | 'durationMin'>;
 type Times = Readonly<Record<string, When>>;
 
 /** The milestone that the day is about. */
-export const mainStep = 'build';
+export const mainStep = 'chapters';
 /** More than these would not fit side by side under the goal's bar. */
 export const mostSteps = 6;
 const usualMinutes = 60;
 
 const firstSteps: readonly Step[] = [
-  { id: 'sketch', title: 'Sketch the main screens', due: '4 Dec 2026', done: true },
-  { id: mainStep, title: 'Build the first working version', due: '18 Dec 2026', done: false },
-  { id: 'online', title: 'Put it online', due: '22 Jan 2027', done: false },
+  { id: 'plan', title: 'Make a study plan', due: '4 Dec 2026', done: true },
+  { id: mainStep, title: 'Study chapters 1 to 5', due: '18 Dec 2026', done: false },
+  { id: 'practice', title: 'Take a practice test', due: '22 Jan 2027', done: false },
 ];
 
 const others: readonly Pick<Item, 'id' | 'title' | 'color' | 'kind'>[] = [
-  { id: 'lecture', title: 'Statistics lecture', color: 'sky', kind: 'EVENT' },
-  { id: 'paper', title: 'Sit a past paper', color: 'orange', kind: 'TASK' },
+  { id: 'class', title: 'Biology class', color: 'sky', kind: 'EVENT' },
+  { id: 'slides', title: 'Make the slides', color: 'orange', kind: 'TASK' },
 ];
 
 const firstTimes: Times = {
   [mainStep]: { startMinute: 9 * 60, durationMin: 90 },
-  lecture: { startMinute: 11 * 60, durationMin: 90 },
+  class: { startMinute: 11 * 60, durationMin: 90 },
 };
 
 function useDayState() {
   const [goal, setGoal] = useState<Goal>({
-    title: 'Ship a portfolio project',
-    why: 'Show what I can build from start to finish.',
+    title: 'Pass my final exams',
+    why: 'Get the grades I need.',
     color: 'indigo',
   });
   const [steps, setSteps] = useState(firstSteps);

@@ -72,45 +72,43 @@ test('a goal can be created, given milestones and completed', async ({ page }) =
 });
 
 test('milestones can be dragged, or moved by clicking the handle', async ({ page }) => {
-  const goal = page.getByRole('article', { name: 'Ship a portfolio project' });
+  const goal = page.getByRole('article', { name: 'Pass my final exams' });
   const names = goal.getByRole('list').getByRole('checkbox');
-  const handle = goal.getByRole('button', { name: 'Reorder Put it online' });
+  const handle = goal.getByRole('button', { name: 'Reorder Take a practice test' });
 
   const from = await handle.boundingBox();
-  const to = await goal
-    .getByRole('button', { name: 'Reorder Sketch the main screens' })
-    .boundingBox();
+  const to = await goal.getByRole('button', { name: 'Reorder Make a study plan' }).boundingBox();
   if (!from || !to) throw new Error('The handles are not on screen');
   let saved = orderSaved(page);
   await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
   await page.mouse.down();
   await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 10 });
   await page.mouse.up();
-  await expect(names.first()).toHaveAccessibleName(/Put it online/);
+  await expect(names.first()).toHaveAccessibleName(/Take a practice test/);
   // Dropping must not count as a click on the handle.
   await expect(page.getByRole('button', { name: 'Move down' })).toHaveCount(0);
   await saved;
   await page.reload();
-  await expect(names.first()).toHaveAccessibleName(/Put it online/);
+  await expect(names.first()).toHaveAccessibleName(/Take a practice test/);
 
   saved = orderSaved(page);
   await handle.click();
   await page.getByRole('button', { name: 'Move down' }).click();
-  await expect(names.nth(1)).toHaveAccessibleName(/Put it online/);
+  await expect(names.nth(1)).toHaveAccessibleName(/Take a practice test/);
   await saved;
 });
 
 test('goals can be reordered, edited and deleted by keyboard', async ({ page }) => {
   const goals = page.getByRole('article');
   const saved = orderSaved(page);
-  await page.getByRole('button', { name: 'Move Run a 10K up' }).press('Enter');
-  await expect(goals.first()).toHaveAccessibleName('Run a 10K');
+  await page.getByRole('button', { name: 'Move Run a marathon up' }).press('Enter');
+  await expect(goals.first()).toHaveAccessibleName('Run a marathon');
   await saved;
   await page.reload();
-  await expect(goals.first()).toHaveAccessibleName('Run a 10K');
+  await expect(goals.first()).toHaveAccessibleName('Run a marathon');
 
-  await page.getByRole('button', { name: 'Edit Run a 10K' }).press('Enter');
-  const form = page.getByRole('form', { name: 'Edit Run a 10K' });
+  await page.getByRole('button', { name: 'Edit Run a marathon' }).press('Enter');
+  const form = page.getByRole('form', { name: 'Edit Run a marathon' });
   await form.getByLabel('Title').fill('Run a half marathon');
   await form.getByLabel('Title').press('Enter');
   const edit = page.getByRole('button', { name: 'Edit Run a half marathon' });
@@ -143,8 +141,8 @@ const chooseLayout = async (page: Page, layout: string) => {
 };
 
 test('goals can be laid out in several ways, and the choice is remembered', async ({ page }) => {
-  const first = page.getByRole('article', { name: 'Ship a portfolio project' });
-  const second = page.getByRole('article', { name: 'Run a 10K' });
+  const first = page.getByRole('article', { name: 'Pass my final exams' });
+  const second = page.getByRole('article', { name: 'Run a marathon' });
   const placeOf = async (card: typeof first) => {
     const box = await card.boundingBox();
     if (!box) throw new Error('The goal is not on screen');
@@ -162,8 +160,8 @@ test('goals can be laid out in several ways, and the choice is remembered', asyn
   await expect(page.getByRole('button', { name: 'Compact layout' })).toBeVisible();
   expect((await placeOf(first)).height).toBeLessThan(80);
   await first.getByRole('button').press('Enter');
-  await expect(first.getByRole('checkbox', { name: /Put it online/ })).toBeVisible();
-  const fold = first.getByRole('button', { name: 'Fold Ship a portfolio project' });
+  await expect(first.getByRole('checkbox', { name: /Take a practice test/ })).toBeVisible();
+  const fold = first.getByRole('button', { name: 'Fold Pass my final exams' });
   await expect(fold).toBeFocused();
   await fold.press('Enter');
   await expect(first.getByRole('checkbox')).toHaveCount(0);
@@ -176,7 +174,9 @@ test('goals can be laid out in several ways, and the choice is remembered', asyn
   );
   await second.getByRole('combobox', { name: 'Status' }).selectOption('Paused');
   await expect(
-    page.getByRole('list', { name: 'Paused goals' }).getByRole('article', { name: 'Run a 10K' }),
+    page
+      .getByRole('list', { name: 'Paused goals' })
+      .getByRole('article', { name: 'Run a marathon' }),
   ).toBeVisible();
 });
 
@@ -188,12 +188,12 @@ test('every layout is accessible', async ({ page }) => {
 });
 
 test('the buttons beside a milestone say what they do', async ({ page }) => {
-  const goal = page.getByRole('article', { name: 'Ship a portfolio project' });
+  const goal = page.getByRole('article', { name: 'Pass my final exams' });
   for (const [button, words] of [
-    ['Start session: Put it online', 'Start session'],
-    ['Add to calendar: Put it online', 'Add to calendar'],
-    ['Edit Put it online', 'Edit'],
-    ['Delete Put it online', 'Delete'],
+    ['Start session: Take a practice test', 'Start session'],
+    ['Add to calendar: Take a practice test', 'Add to calendar'],
+    ['Edit Take a practice test', 'Edit'],
+    ['Delete Take a practice test', 'Delete'],
   ] as const) {
     await goal.getByRole('button', { name: button }).hover();
     await expect(page.getByRole('tooltip', { name: words, exact: true })).toBeAttached();
@@ -202,8 +202,8 @@ test('the buttons beside a milestone say what they do', async ({ page }) => {
 
 test('a milestone can be repeated at weekends', async ({ page }) => {
   await page
-    .getByRole('article', { name: 'Run a 10K' })
-    .getByRole('button', { name: 'Add to calendar: Run 5 km without stopping' })
+    .getByRole('article', { name: 'Run a marathon' })
+    .getByRole('button', { name: 'Add to calendar: Run 10 km without stopping' })
     .click();
   const dialog = page.getByRole('dialog', { name: 'Add to calendar' });
   await dialog
@@ -220,22 +220,22 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
   test('what can be done with a milestone is behind its pencil', async ({ page }) => {
-    const goal = page.getByRole('article', { name: 'Ship a portfolio project' });
+    const goal = page.getByRole('article', { name: 'Pass my final exams' });
     await expect(goal.getByRole('button', { name: /^Start session: / })).toHaveCount(0);
 
     // The goal has its own, with the ways to move it.
-    await goal.getByRole('button', { name: 'Edit Ship a portfolio project' }).tap();
-    await expect(page.getByRole('button', { name: /^Move down: Ship/ })).toBeVisible();
+    await goal.getByRole('button', { name: 'Edit Pass my final exams' }).tap();
+    await expect(page.getByRole('button', { name: /^Move down: Pass/ })).toBeVisible();
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.keyboard.press('Escape');
 
-    const pencil = goal.getByRole('button', { name: 'Edit Put it online' });
+    const pencil = goal.getByRole('button', { name: 'Edit Take a practice test' });
     await pencil.tap();
-    const menu = page.getByRole('dialog', { name: 'Actions for Put it online' });
+    const menu = page.getByRole('dialog', { name: 'Actions for Take a practice test' });
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
     // A window opened from the menu goes back to where the menu was opened.
-    await menu.getByRole('button', { name: 'Add to calendar: Put it online' }).tap();
+    await menu.getByRole('button', { name: 'Add to calendar: Take a practice test' }).tap();
     const calendar = page.getByRole('dialog', { name: 'Add to calendar' });
     await calendar.getByRole('button', { name: 'Save' }).tap();
     await expect(calendar).toBeHidden();
@@ -244,7 +244,7 @@ test.describe('on a phone', () => {
 
     await pencil.tap();
     await menu.getByRole('button', { name: 'Edit milestone' }).tap();
-    const form = page.getByRole('form', { name: 'Edit Put it online' });
+    const form = page.getByRole('form', { name: 'Edit Take a practice test' });
     await form.getByLabel('Milestone title').fill('Go live');
     await form.getByRole('button', { name: 'Save' }).tap();
     await expect(goal.getByRole('checkbox', { name: /Go live/ })).toBeVisible();
@@ -259,10 +259,10 @@ test.describe('on a phone', () => {
   });
 
   test('a session can be started from the menu', async ({ page }) => {
-    await page.getByRole('button', { name: 'Edit Put it online' }).tap();
-    await page.getByRole('button', { name: 'Start session: Put it online' }).tap();
+    await page.getByRole('button', { name: 'Edit Take a practice test' }).tap();
+    await page.getByRole('button', { name: 'Start session: Take a practice test' }).tap();
     await page.getByRole('button', { name: 'Start timer only' }).tap();
-    await expect(page.getByRole('dialog', { name: 'Put it online' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Take a practice test' })).toBeVisible();
   });
 });
 

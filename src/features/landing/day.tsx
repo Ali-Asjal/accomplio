@@ -76,8 +76,8 @@ export function Day() {
             title="Give the next step a time"
             text={
               <p>
-                Milestones without a time wait beside your calendar. Drop one between your lectures
-                and calls, and the day has a plan: what to work on, when, and for how long.
+                Milestones without a time wait beside your calendar. Drop one between your classes
+                and meetings, and the day has a plan: what to work on, when, and for how long.
               </p>
             }
           >
