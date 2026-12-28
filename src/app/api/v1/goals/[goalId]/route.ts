@@ -1,6 +1,7 @@
 import { updateGoalSchema } from '@/contracts/goals';
 import { apiRoute, noContent, readBody } from '@/server/api/http';
-import { deleteGoal, updateGoal } from '@/server/services/goals';
+import { deleteGoal } from '@/server/services/deleted';
+import { updateGoal } from '@/server/services/goals';
 
 type Params = { goalId: string };
 

@@ -11,6 +11,9 @@ export const mostPerAccount = {
   timelapses: 5000,
 } as const;
 
+/** Deleted goals and milestones that can be brought back. The oldest make room for new ones. */
+export const mostDeletedKept = 200;
+
 /** A list can be put in a new order only up to this long. */
 export const mostMilestonesPerGoal = 500;
 

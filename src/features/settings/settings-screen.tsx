@@ -40,6 +40,7 @@ const clockLabels: Record<Clock, string> = { '24': '24-hour (14:30)', '12': 'AM/
 const sections = [
   'Appearance',
   'Calendar',
+  'Goals',
   'Sessions',
   'Data',
   'Connected accounts',
@@ -114,6 +115,19 @@ export function SettingsScreen({ returned }: Readonly<{ returned: Problem | null
                     setShowSessions(event.target.checked);
                   }}
                 />
+              )}
+            </Row>
+          </Section>
+
+          <Section title="Goals">
+            <Row label="Deleted goals and milestones, to bring back or delete for good">
+              {(id) => (
+                <Button asChild variant="outline" size="sm">
+                  <Link id={id} href="/settings/deleted" aria-label="Open deleted goals">
+                    Deleted
+                    <ChevronRight aria-hidden />
+                  </Link>
+                </Button>
               )}
             </Row>
           </Section>

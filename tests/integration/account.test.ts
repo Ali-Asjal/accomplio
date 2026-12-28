@@ -32,6 +32,7 @@ const left = async (userId: string) => {
     db().timeBlock.count({ where }),
     db().blockSeries.count({ where }),
     db().focusSession.count({ where }),
+    db().deletedItem.count({ where }),
     db().sessionSegment.count({ where: { focusSession: { userId } } }),
   ]);
   return counts.reduce((sum, count) => sum + count, 0);

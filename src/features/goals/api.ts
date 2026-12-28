@@ -43,6 +43,6 @@ export function useGoalChange() {
       queryClient.setQueryData(queryKey, context?.previous);
     },
     // The calendar and horizon show goal colours, titles and dates.
-    onSettled: () => refresh(queryClient, ['goals', 'blocks', 'horizon']),
+    onSettled: () => refresh(queryClient, ['goals', 'blocks', 'horizon', 'deleted']),
   });
 }

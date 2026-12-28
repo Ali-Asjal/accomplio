@@ -24,11 +24,11 @@ const counts: Record<Kind, (tx: Database, userId: string) => Promise<number>> = 
 };
 
 /**
- * Refuses to add to what an account already has as much of as it can keep. Requests arriving at
+ * Refuses to add `more` to what an account already has as much of as it can keep. Requests arriving at
  * once can pass it by a few, which the limit on how often bounds.
  */
-export async function requireRoom(tx: Database, userId: string, kind: Kind) {
-  if ((await counts[kind](tx, userId)) >= mostPerAccount[kind]) {
+export async function requireRoom(tx: Database, userId: string, kind: Kind, more = 1) {
+  if (more > 0 && (await counts[kind](tx, userId)) + more > mostPerAccount[kind]) {
     throw new ConflictError(
       `You have reached the limit of ${String(mostPerAccount[kind])} ${names[kind]}. Delete some to add more.`,
     );

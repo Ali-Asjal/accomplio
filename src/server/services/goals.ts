@@ -19,7 +19,6 @@ import type {
 import { toDate, toLocalDate } from './dates';
 import { InvalidRequestError, NotFoundError } from './errors';
 import { requireRoom, requireRoomForMilestone } from './limits';
-import { removeMilestoneEntries } from './milestone-entries';
 
 // Every function takes the signed-in user's ID and puts it in every query.
 
@@ -149,23 +148,6 @@ export async function updateGoal(userId: string, goalId: string, input: UpdateGo
   });
 }
 
-export async function deleteGoal(userId: string, goalId: string) {
-  const goal = await requireGoal(userId, goalId);
-  const milestones = await db().milestone.findMany({
-    where: { userId, goalId },
-    select: { id: true },
-  });
-  await db().$transaction([
-    ...removeMilestoneEntries(
-      userId,
-      milestones.map((milestone) => milestone.id),
-    ),
-    // Its sessions stay in the history, and so does what kind of work they were.
-    db().focusSession.updateMany({ where: { userId, goalId }, data: { tag: goal.tag } }),
-    db().goal.deleteMany({ where: { id: goalId, userId } }),
-  ]);
-}
-
 const staleOrder = 'The list has changed. Reload and try again.';
 
 export async function reorderGoals(userId: string, status: GoalStatus, ids: string[]) {
@@ -184,9 +166,7 @@ export async function reorderGoals(userId: string, status: GoalStatus, ids: stri
 }
 
 async function requireGoal(userId: string, goalId: string) {
-  const goal = await db().goal.findFirst({ where: { id: goalId, userId }, select: { tag: true } });
-  if (!goal) throw new NotFoundError();
-  return goal;
+  if ((await db().goal.count({ where: { id: goalId, userId } })) === 0) throw new NotFoundError();
 }
 
 export async function createMilestone(
@@ -233,15 +213,6 @@ export async function updateMilestone(
             : null,
     },
   });
-}
-
-export async function deleteMilestone(userId: string, milestoneId: string) {
-  const milestone = await db().milestone.findFirst({ where: { id: milestoneId, userId } });
-  if (!milestone) throw new NotFoundError();
-  await db().$transaction([
-    ...removeMilestoneEntries(userId, [milestoneId]),
-    db().milestone.deleteMany({ where: { id: milestoneId, userId } }),
-  ]);
 }
 
 export async function reorderMilestones(userId: string, goalId: string, ids: string[]) {

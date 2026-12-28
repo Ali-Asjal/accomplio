@@ -34,6 +34,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       '/sessions?view=stats',
       '/settings',
       '/settings/history',
+      '/settings/deleted',
     ]) {
       test(`${path} has no accessibility violations`, async ({ page }) => {
         await page.goto(path);

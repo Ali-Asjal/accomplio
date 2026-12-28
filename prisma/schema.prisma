@@ -24,6 +24,7 @@ model User {
   timeBlocks    TimeBlock[]
   blockSeries   BlockSeries[]
   focusSessions FocusSession[]
+  deletedItems  DeletedItem[]
 }
 
 model Session {
@@ -126,6 +127,29 @@ model Milestone {
   @@index([goalId, position])
 }
 
+enum DeletedKind {
+  GOAL
+  MILESTONE
+}
+
+// A goal or milestone that was deleted, kept for a while so that it can be put back. It is no
+// longer in its own table, so nothing that reads goals has to leave it out.
+model DeletedItem {
+  id             String      @id // the one it had, and gets back
+  userId         String
+  kind           DeletedKind
+  goalId         String // its own ID for a goal
+  title          String
+  color          String? // of a goal
+  milestoneCount Int         @default(0) // in a goal
+  content        Json // everything that went with it, and what it was linked to
+  deletedAt      DateTime    @default(now())
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, deletedAt])
+  @@index([deletedAt])
+}
+
 enum BlockKind {
   DEEP_WORK
   EVENT
@@ -133,7 +157,7 @@ enum BlockKind {
 }
 
 // Times are a local date plus minutes after midnight, so 9:00 stays 9:00 wherever you are.
-// Deleting a milestone also removes its blocks, which the service does. Deleting a goal keeps the
+// Deleting a milestone also removes its blocks, which the service does, keeping a copy for a while. Deleting a goal keeps the
 // blocks linked only to the goal and clears the link.
 
 model TimeBlock {

@@ -2,6 +2,7 @@ import type { AccountExport } from '@/contracts/account';
 import { db } from '../db/client';
 import type { BlockSeries, TimeBlock } from '../db/generated/prisma/client';
 import { toLocalDate } from './dates';
+import { exportDeleted, forgetExpired } from './deleted';
 import { NotFoundError } from './errors';
 import { listGoals } from './goals';
 import { listSessions } from './sessions';
@@ -24,12 +25,13 @@ export async function exportAccount(userId: string): Promise<AccountExport> {
     select: { name: true, email: true, createdAt: true },
   });
   if (!user) throw new NotFoundError();
-  const [goals, blocks, repeats, sessions, timelapses] = await Promise.all([
+  const [goals, blocks, repeats, sessions, timelapses, deleted] = await Promise.all([
     listGoals(userId),
     db().timeBlock.findMany({ where: { userId }, orderBy: [{ localDate: 'asc' }, { id: 'asc' }] }),
     db().blockSeries.findMany({ where: { userId }, orderBy: [{ startsOn: 'asc' }, { id: 'asc' }] }),
     listSessions(userId),
     listTimelapses(userId),
+    exportDeleted(userId),
   ]);
 
   return {
@@ -52,6 +54,7 @@ export async function exportAccount(userId: string): Promise<AccountExport> {
     })),
     sessions,
     timelapses,
+    deleted,
   };
 }
 
@@ -63,14 +66,16 @@ export async function deleteAccount(userId: string) {
 const day = 24 * 60 * 60_000;
 
 /**
- * Deletes guests a day after they arrived, with everything they made, and what sign-in keeps for
- * no longer than it needs: expired sign-ins, and the addresses counted for rate limits.
+ * Deletes guests a day after they arrived, with everything they made, deleted goals and milestones
+ * whose time to be brought back is up, and what sign-in keeps for no longer than it needs: expired
+ * sign-ins, and the addresses counted for rate limits.
  */
 export async function cleanUp(now = new Date()) {
   const yesterday = new Date(now.getTime() - day);
   const guests = await db().user.deleteMany({
     where: { isAnonymous: true, createdAt: { lt: yesterday } },
   });
+  await forgetExpired(now);
   await db().session.deleteMany({ where: { expiresAt: { lt: now } } });
   await db().verification.deleteMany({ where: { expiresAt: { lt: now } } });
   await db().rateLimit.deleteMany({ where: { lastRequest: { lt: BigInt(yesterday.getTime()) } } });
