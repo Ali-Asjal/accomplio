@@ -1,7 +1,7 @@
 # Privacy
 
-What Intent keeps, where it is and how to delete it is on
-[the site's privacy page](https://intent-eta-steel.vercel.app/privacy). Its words are in
+What Accomplio keeps, where it is and how to delete it is on
+[the site's privacy page](https://accomplio.co/privacy). Its words are in
 `src/app/privacy/page.tsx`.
 
 Change that page, and the date on it, in the same pull request as anything that changes:

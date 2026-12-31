@@ -5,7 +5,7 @@ Status: accepted, 27 December 2026, and refined on 28 December
 ## Context
 
 The first page was a card for signing in, with one sentence about the app. Someone who had never
-seen Intent had to make an account, or a guest's, to find out what it was.
+seen Accomplio had to make an account, or a guest's, to find out what it was.
 
 ## Decision
 
@@ -15,7 +15,7 @@ seen Intent had to make an account, or a guest's, to find out what it was.
 - **The page follows one goal through one day,** from writing it down to looking back on the work. A
   rail down the side is its clock. The parts of the day share one goal, its milestones and one morning,
   so a visitor who types a goal of their own finds it on the calendar, in the session and on the clip.
-- **Recording has the largest part,** because it makes Intent more than a calendar with a timer. A
+- **Recording has the largest part,** because it makes Accomplio more than a calendar with a timer. A
   clip stands beside the calendar at the top, the session is shown with its camera on, and the
   timelapse has a title as large as those of the page's sections. The page also says plainly that the
   camera is off until asked for, keeps still pictures and no sound, and uploads none of them.

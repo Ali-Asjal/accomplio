@@ -8,7 +8,7 @@ export default function GlobalError(props: Readonly<{ error: unknown; retry: () 
   return (
     <html lang="en">
       <body>
-        <title>Something went wrong · Intent</title>
+        <title>Something went wrong · Accomplio</title>
         <ErrorPage {...props} />
       </body>
     </html>

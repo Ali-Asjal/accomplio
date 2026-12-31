@@ -14,7 +14,7 @@ const typingTargets = 'input, textarea, select, [contenteditable]:not([contented
  */
 export function useSidebar() {
   const wide = useMediaQuery('(min-width: 64rem)', true);
-  const [wideOpen, setWideOpen] = useStoredFlag('intent:sidebar', true);
+  const [wideOpen, setWideOpen] = useStoredFlag('accomplio:sidebar', true);
   const [narrowOpen, setNarrowOpen] = useState(false);
   const open = wide ? wideOpen : narrowOpen;
 

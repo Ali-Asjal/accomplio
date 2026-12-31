@@ -80,7 +80,7 @@ describe('the outbox', () => {
 
   it('still sends what an earlier version of the app kept', () => {
     window.sessionStorage.setItem(
-      'intent:outbox',
+      'accomplio:outbox',
       JSON.stringify({ userId: 'me', requests: [request] }),
     );
     expect(readOutbox('me')).toEqual([{ request }]);

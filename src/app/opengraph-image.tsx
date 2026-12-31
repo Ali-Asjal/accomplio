@@ -24,7 +24,7 @@ export default function ShareImage() {
       <div style={{ display: 'flex', marginLeft: -8 }}>
         <BrandMark size={200} />
       </div>
-      <div style={{ fontSize: 112, marginTop: 24 }}>Intent</div>
+      <div style={{ fontSize: 112, marginTop: 24 }}>Accomplio</div>
       <div style={{ fontSize: 40, marginTop: 16, color: '#aba69c' }}>
         Plan your time, move goals forward and stay accountable by recording focus sessions.
       </div>

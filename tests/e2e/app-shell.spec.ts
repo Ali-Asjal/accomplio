@@ -67,7 +67,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
 test('the header and dock move between workspaces, each with its own sidebar', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('banner').getByRole('link', { name: 'Open Intent' }).click();
+  await page.getByRole('banner').getByRole('link', { name: 'Open Accomplio' }).click();
   await expect(page).toHaveURL('/home');
 
   const modes = page.getByRole('navigation', { name: 'Workspace' });
@@ -108,7 +108,7 @@ test('the header and dock move between workspaces, each with its own sidebar', a
   await modes.getByRole('link', { name: 'Calendar' }).click();
   await expect(page).toHaveURL('/today');
 
-  await page.getByRole('link', { name: 'Intent, go to Home' }).click();
+  await page.getByRole('link', { name: 'Accomplio, go to Home' }).click();
   await expect(page).toHaveURL('/home');
 });
 
@@ -128,7 +128,7 @@ test('the header has the date on the left, then the view and the workspaces on t
   expect(views.x).toBeGreaterThan(width / 2);
   expect(views.x + views.width).toBeLessThan(modes.x);
   expect(width - (modes.x + modes.width)).toBeLessThanOrEqual(12);
-  await expect(page.getByRole('banner').getByRole('img', { name: 'Intent' })).toBeVisible();
+  await expect(page.getByRole('banner').getByRole('img', { name: 'Accomplio' })).toBeVisible();
 
   await page.goto('/sessions');
   const tabs = await boxOf(page.getByRole('group', { name: 'Sessions view' }));

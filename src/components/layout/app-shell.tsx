@@ -68,7 +68,7 @@ export function AppShell({ workspace, toolbar, actions, sidebar, children }: App
           {/* The space around it makes it easier to hit without moving anything. */}
           <Link
             href="/home"
-            aria-label="Intent, go to Home"
+            aria-label="Accomplio, go to Home"
             className="-m-1.5 hidden shrink-0 rounded-xl p-1.5 md:block"
           >
             <Logo className="block size-8" line={32} />

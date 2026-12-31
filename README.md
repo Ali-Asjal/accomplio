@@ -1,10 +1,10 @@
-# Intent
+# Accomplio
 
-[![CI](https://github.com/Ali-Asjal/intent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ali-Asjal/intent/actions/workflows/ci.yml)
+[![CI](https://github.com/Ali-Asjal/accomplio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ali-Asjal/accomplio/actions/workflows/ci.yml)
 
 A web-first focus hub: time blocking, goals with milestones, and private webcam timelapses.
 
-**[See what it does](https://intent-eta-steel.vercel.app)**, then choose **Try Intent** and
+**[See what it does](https://accomplio.co)**, then choose **Try Accomplio** and
 **Continue as guest**. It needs no account, and starts with sample goals and a planned week.
 
 ![A week in the calendar, with planned blocks and the time worked on each](docs/images/calendar.png)
@@ -31,7 +31,7 @@ A web-first focus hub: time blocking, goals with milestones, and private webcam 
 Footage never leaves the browser. Frames are captured, stored, rendered and edited there, and the
 server only learns a clip's length, size and shape. The microphone is never used, there are no
 analytics, and the content security policy lets pages contact only this site. See the
-[privacy page](https://intent-eta-steel.vercel.app/privacy).
+[privacy page](https://accomplio.co/privacy).
 
 ## How it is built
 
@@ -130,5 +130,5 @@ Run it, beside `npm run dev`, after a change to how those pages look.
 ## Credits
 
 Camera-based timelapse recording and aspects of its UI presentation were inspired by
-[Latent](https://trylatent.co/), an iOS focus-timelapse app. Intent is independently developed and is
+[Latent](https://trylatent.co/), an iOS focus-timelapse app. Accomplio is independently developed and is
 not affiliated with or endorsed by Latent.

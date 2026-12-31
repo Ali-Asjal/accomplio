@@ -8,7 +8,7 @@ declare const MediaStreamTrackProcessor: new (options: { track: MediaStreamTrack
   readable: ReadableStream<VideoFrame>;
 };
 
-const lockName = 'intent:recording';
+const lockName = 'accomplio:recording';
 
 /** A finished recording is exported with WebCodecs, so there is no point starting without it. */
 async function canExport() {

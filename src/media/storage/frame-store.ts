@@ -64,6 +64,7 @@ interface Schema extends DBSchema {
  * profile can't see or change them through it.
  */
 export interface FrameStore {
+  readonly ownerId: string;
   find: (sessionId: string) => Promise<Capture | null>;
   list: () => Promise<Capture[]>;
   /** Marks a recording as running, creating it first if this is its start. */
@@ -91,7 +92,7 @@ export interface FrameStore {
 }
 
 const open = () =>
-  openDB<Schema>('intent-media', 2, {
+  openDB<Schema>('accomplio-media', 2, {
     upgrade(database, oldVersion) {
       if (oldVersion < 1) {
         database
@@ -157,6 +158,7 @@ export function createFrameStore(ownerId: string, { ceiling = frameCeiling } = {
   const list = async () => (await database()).getAllFromIndex('captures', 'ownerId', ownerId);
 
   return {
+    ownerId,
     find,
     list,
     remove,

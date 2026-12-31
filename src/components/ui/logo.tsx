@@ -8,13 +8,13 @@ type LogoProps = {
   line?: number;
 };
 
-/** Intent's logo: black in the dark theme and white in the light one. */
+/** Accomplio's logo: black in the dark theme and white in the light one. */
 export function Logo({ className, line = 10 }: Readonly<LogoProps>) {
   const gold = useId();
   return (
     <svg
       role="img"
-      aria-label="Intent"
+      aria-label="Accomplio"
       viewBox={logoViewBox}
       className={cn('shrink-0 overflow-visible', className)}
     >

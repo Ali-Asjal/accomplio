@@ -28,8 +28,8 @@ const withToken = (site: string, path: string, token: string) =>
 
 export const confirmAddress = (site: string, token: string): Written =>
   write({
-    subject: 'Confirm your email address for Intent',
-    before: 'Someone made an Intent account with this address. If it was you, confirm it here:',
+    subject: 'Confirm your email address for Accomplio',
+    before: 'Someone made an Accomplio account with this address. If it was you, confirm it here:',
     link: withToken(site, '/confirm-email', token),
     label: 'Confirm email address',
     after:
@@ -39,9 +39,9 @@ export const confirmAddress = (site: string, token: string): Written =>
 /** For a guest who wants to keep their work, which this link does. */
 export const confirmUpgrade = (site: string, token: string): Written =>
   write({
-    subject: 'Keep your Intent account',
+    subject: 'Keep your Accomplio account',
     before:
-      'Someone using Intent as a guest asked to keep the account under this address. If it was you, confirm it here:',
+      'Someone using Accomplio as a guest asked to keep the account under this address. If it was you, confirm it here:',
     link: withToken(site, '/confirm-upgrade', token),
     label: 'Keep this account',
     after:
@@ -50,8 +50,8 @@ export const confirmUpgrade = (site: string, token: string): Written =>
 
 export const choosePassword = (site: string, token: string): Written =>
   write({
-    subject: 'Choose a new password for Intent',
-    before: 'Someone asked to choose a new password for your Intent account. If it was you:',
+    subject: 'Choose a new password for Accomplio',
+    before: 'Someone asked to choose a new password for your Accomplio account. If it was you:',
     link: withToken(site, '/reset-password', token),
     label: 'Choose a new password',
     after:
@@ -61,9 +61,9 @@ export const choosePassword = (site: string, token: string): Written =>
 /** For an address that has an account already, which the page itself doesn't say. */
 export const alreadyJoined = (site: string): Written =>
   write({
-    subject: 'You already have an Intent account',
+    subject: 'You already have an Accomplio account',
     before:
-      'Someone tried to make an Intent account with this address, which already has one. If it was you, sign in as you did before. If you can’t, choose a new password here:',
+      'Someone tried to make an Accomplio account with this address, which already has one. If it was you, sign in as you did before. If you can’t, choose a new password here:',
     link: `${site}/forgot-password`,
     label: 'Choose a new password',
     after: 'If it wasn’t you, ignore this message. Nothing has changed.',

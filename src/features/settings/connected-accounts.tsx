@@ -184,7 +184,7 @@ function Upgrade({
   }
 
   if (offered.length === 0) {
-    return <p className="text-sm">Guest accounts can’t be kept on this copy of Intent.</p>;
+    return <p className="text-sm">Guest accounts can’t be kept on this copy of Accomplio.</p>;
   }
   if (sentTo) {
     return (

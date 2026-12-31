@@ -54,7 +54,7 @@ export function GoalsScreen() {
   const timeOn = useGoalTime();
 
   const [layout, setLayout] = useStoredChoice<GoalLayout>(
-    'intent:goal-layout',
+    'accomplio:goal-layout',
     goalLayouts.map((one) => one.value),
     'list',
   );

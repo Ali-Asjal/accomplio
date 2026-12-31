@@ -15,7 +15,7 @@ export function Thread() {
         <span className="block text-balance">A timelapse knows how it happened.</span>
       </h2>
       <p className="mt-10 max-w-[38rem] text-lg leading-relaxed text-pretty text-muted-foreground sm:mt-14 sm:text-xl sm:leading-relaxed">
-        Intent brings the three together. Your goals go on your calendar, your sessions are timed
+        Accomplio brings the three together. Your goals go on your calendar, your sessions are timed
         against the plan, and the camera, if you turn it on, keeps a record of the work.
       </p>
     </section>

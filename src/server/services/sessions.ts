@@ -62,6 +62,7 @@ function toSession(row: Row): Session {
     goalColor: toColor(row.goal?.color),
     milestoneTitle: row.milestone?.title ?? null,
     tag: row.goal ? row.goal.tag : row.tag,
+    captureMode: row.captureMode,
     segments: row.segments.map((segment) => ({
       startedAt: segment.startedAt.toISOString(),
       endedAt: segment.endedAt?.toISOString() ?? null,

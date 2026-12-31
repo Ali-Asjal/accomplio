@@ -10,8 +10,8 @@ import { currentUser } from '@/server/auth/session';
 import { mailSettings, providerCredentials } from '@/server/env';
 
 export const metadata: Metadata = {
-  title: 'Sign in · Intent',
-  description: 'Sign in to Intent, or continue as a guest with sample goals and a planned week.',
+  title: 'Sign in · Accomplio',
+  description: 'Sign in to Accomplio, or continue as a guest with sample goals and a planned week.',
 };
 
 type SignInPageProps = {
@@ -32,7 +32,7 @@ export default async function SignInPage({ searchParams }: Readonly<SignInPagePr
         <span aria-hidden>
           <Logo className="size-16 lg:size-24" />
         </span>
-        <h1 className="editorial text-7xl lg:text-8xl">Intent</h1>
+        <h1 className="editorial text-7xl lg:text-8xl">Accomplio</h1>
         <p className="text-lg text-muted-foreground">
           Plan your time, move goals forward and stay accountable by recording focus sessions.
         </p>

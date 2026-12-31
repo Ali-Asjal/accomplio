@@ -49,7 +49,7 @@ export function Film() {
           ))}
         </p>
         <p className="mt-2 max-w-[38rem] text-pretty text-muted-foreground">
-          Intent keeps one still a second, and spaces them out once a session passes an hour, so
+          Accomplio keeps one still a second, and spaces them out once a session passes an hour, so
           long sessions don’t fill your disk.
         </p>
       </figcaption>

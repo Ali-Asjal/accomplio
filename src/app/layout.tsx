@@ -3,13 +3,18 @@ import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import { barColors, themeCookie, toTheme } from '@/components/layout/theme';
+import { appUrl } from '@/server/env';
 import './globals.css';
 
-export const metadata: Metadata = {
-  title: 'Intent',
-  description:
-    'Plan your time, move goals forward and stay accountable by recording focus sessions.',
-};
+export function generateMetadata(): Metadata {
+  return {
+    // Search engines and shared links need whole addresses, and the site answers at several.
+    metadataBase: new URL(appUrl()),
+    title: 'Accomplio',
+    description:
+      'Plan your time, move goals forward and stay accountable by recording focus sessions.',
+  };
+}
 
 const chosenTheme = async () => toTheme((await cookies()).get(themeCookie)?.value);
 

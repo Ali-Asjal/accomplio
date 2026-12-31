@@ -53,7 +53,7 @@ export function SettingsScreen({ returned }: Readonly<{ returned: Problem | null
   const [theme, setTheme] = useTheme();
   const [clock, setClock] = useClock();
   const [view, setView] = useStoredChoice(
-    'intent:view',
+    'accomplio:view',
     views.map((one) => one.value),
     'day',
   );

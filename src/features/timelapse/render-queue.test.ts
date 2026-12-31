@@ -31,6 +31,7 @@ const sessionWith = (id: string, status: Session['status']): Session => ({
   goalColor: null,
   milestoneTitle: null,
   tag: null,
+  captureMode: 'FRAMES',
   segments: [{ startedAt: '2026-12-24T09:00:00.000Z', endedAt: '2026-12-24T10:00:00.000Z' }],
 });
 

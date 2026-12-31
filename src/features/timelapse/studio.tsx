@@ -132,7 +132,9 @@ function SessionStudio({
         <p>
           {elsewhere
             ? 'This session’s clip is in another browser. Footage is never uploaded, so it can only be watched there.'
-            : 'This session has no timelapse. Start one with recording to get a clip of it.'}
+            : session.captureMode === 'NONE'
+              ? 'This session has no timelapse. Start one with recording to get a clip of it.'
+              : 'This session was recorded, but its footage isn’t in this browser. It was deleted, or is in the browser that recorded it.'}
         </p>
       )}
     </Message>

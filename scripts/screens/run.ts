@@ -75,7 +75,7 @@ async function take(
     for (const [key, value] of Object.entries(values)) localStorage.setItem(key, value);
   }, stored);
   for (const theme of themes) {
-    await context.addCookies([{ name: 'intent-theme', value: theme, url: site }]);
+    await context.addCookies([{ name: 'accomplio-theme', value: theme, url: site }]);
     await page.goto(`${site}${path}`, { waitUntil: 'networkidle' });
     await arrange?.(page);
     // The landing page puts a dock that works there instead.
@@ -173,17 +173,17 @@ const screens: Screen[] = [
   {
     name: 'week',
     path: '/today',
-    stored: { 'intent:view': 'week' },
+    stored: { 'accomplio:view': 'week' },
     options: wide,
     dock: true,
     arrange: toMorning,
   },
-  { name: 'month', path: '/today', stored: { 'intent:view': 'month' }, options: wide },
+  { name: 'month', path: '/today', stored: { 'accomplio:view': 'month' }, options: wide },
   { name: 'home', path: '/home', options: wide },
   { name: 'goals', path: '/goals', options: wide },
   { name: 'stats', path: '/sessions?view=stats', options: wide, arrange: month },
   { name: 'day-phone', path: '/today', options: phone, dock: true, arrange: toMorning },
-  { name: 'month-phone', path: '/today', stored: { 'intent:view': 'month' }, options: phone },
+  { name: 'month-phone', path: '/today', stored: { 'accomplio:view': 'month' }, options: phone },
   { name: 'home-phone', path: '/home', options: phone },
   { name: 'goals-phone', path: '/goals', options: phone },
   { name: 'stats-phone', path: '/sessions?view=stats', options: phone, arrange: month },

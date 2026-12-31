@@ -21,7 +21,7 @@ const stored = (page: Page, store: 'frames' | 'renders') =>
   page.evaluate(
     (name) =>
       new Promise<number>((resolve, reject) => {
-        const opening = indexedDB.open('intent-media');
+        const opening = indexedDB.open('accomplio-media');
         opening.onerror = () => {
           reject(new Error('Could not open'));
         };
@@ -125,7 +125,7 @@ test('a recorded session becomes a clip that can be edited live, downloaded and 
   };
   const video = await download();
   // Playwright's own Chromium, used in CI, can't make H.264, so there it is WebM.
-  expect(video.name).toMatch(/^intent-\d{4}-\d{2}-\d{2}-9x16\.(mp4|webm)$/);
+  expect(video.name).toMatch(/^accomplio-\d{4}-\d{2}-\d{2}-9x16\.(mp4|webm)$/);
   const isMp4 = video.name.endsWith('.mp4');
   const opening = isMp4 ? video.bytes.subarray(4, 8).toString() : video.bytes.toString('hex', 0, 4);
   expect(opening).toBe(isMp4 ? 'ftyp' : '1a45dfa3');
@@ -279,11 +279,12 @@ test('a long gallery is shown some at a time, and returns to where it was', asyn
       goalColor: null,
       milestoneTitle: null,
       tag: null,
+      captureMode: index === 0 ? 'FRAMES' : 'NONE',
       segments: [segment],
     };
   });
   await page.route(/\/api\/v1\/sessions(\?.*)?$/, (route) =>
-    route.fulfill({ json: { sessions, now: new Date().toISOString() } }),
+    route.fulfill({ json: { accountId: 'someone', sessions, now: new Date().toISOString() } }),
   );
   await page.goto('/sessions');
   const cards = page.getByRole('list', { name: 'Gallery' }).getByRole('button');
@@ -295,6 +296,12 @@ test('a long gallery is shown some at a time, and returns to where it was', asyn
   await expect(page.getByText('This session has no timelapse.')).toBeVisible();
   await page.goBack();
   await expect(cards.last()).toBeFocused();
+
+  // One that was recorded doesn't say that it never was.
+  await cards.first().click();
+  await expect(page.getByText('This session was recorded, but its footage')).toBeVisible();
+  await page.goBack();
+  await expect(cards.first()).toBeFocused();
 
   // The log in the history does the same, with whole days counted from the start.
   await page.goto('/settings/history');
