@@ -279,11 +279,12 @@ test('a long gallery is shown some at a time, and returns to where it was', asyn
       goalColor: null,
       milestoneTitle: null,
       tag: null,
+      captureMode: index === 0 ? 'FRAMES' : 'NONE',
       segments: [segment],
     };
   });
   await page.route(/\/api\/v1\/sessions(\?.*)?$/, (route) =>
-    route.fulfill({ json: { sessions, now: new Date().toISOString() } }),
+    route.fulfill({ json: { accountId: 'someone', sessions, now: new Date().toISOString() } }),
   );
   await page.goto('/sessions');
   const cards = page.getByRole('list', { name: 'Gallery' }).getByRole('button');
@@ -295,6 +296,12 @@ test('a long gallery is shown some at a time, and returns to where it was', asyn
   await expect(page.getByText('This session has no timelapse.')).toBeVisible();
   await page.goBack();
   await expect(cards.last()).toBeFocused();
+
+  // One that was recorded doesn't say that it never was.
+  await cards.first().click();
+  await expect(page.getByText('This session was recorded, but its footage')).toBeVisible();
+  await page.goBack();
+  await expect(cards.first()).toBeFocused();
 
   // The log in the history does the same, with whole days counted from the start.
   await page.goto('/settings/history');

@@ -24,6 +24,7 @@ const session: Session = {
   goalColor: null,
   milestoneTitle: null,
   tag: null,
+  captureMode: 'FRAMES',
   segments: [
     { startedAt: at('21:50:00'), endedAt: at('22:00:00') },
     { startedAt: at('22:10:00'), endedAt: at('22:20:00') },

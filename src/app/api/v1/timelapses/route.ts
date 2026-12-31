@@ -3,7 +3,7 @@ import { apiRoute, readBody } from '@/server/api/http';
 import { createTimelapse, listTimelapses } from '@/server/services/timelapses';
 
 export const GET = apiRoute(async ({ userId }) =>
-  Response.json({ timelapses: await listTimelapses(userId) }),
+  Response.json({ accountId: userId, timelapses: await listTimelapses(userId) }),
 );
 
 export const POST = apiRoute(async ({ userId, request }) => {

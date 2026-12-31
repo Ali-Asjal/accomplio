@@ -20,7 +20,11 @@ const details = {
 export const createTimelapseSchema = z.strictObject(details);
 
 export const timelapseSchema = z.object({ ...details, createdAt: z.iso.datetime() });
-export const timelapseListSchema = z.object({ timelapses: z.array(timelapseSchema) });
+export const timelapseListSchema = z.object({
+  /** Whose they are, as for sessions. */
+  accountId: z.string(),
+  timelapses: z.array(timelapseSchema),
+});
 
 export type CreateTimelapse = z.infer<typeof createTimelapseSchema>;
 export type Timelapse = z.infer<typeof timelapseSchema>;

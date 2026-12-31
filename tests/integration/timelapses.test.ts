@@ -63,6 +63,12 @@ const drop = ({ cookie }: Guest, timelapseId: string) =>
   call(remove, { cookie, method: 'DELETE', params: { timelapseId } });
 
 describe('timelapse details', () => {
+  it('are listed with the account they belong to, which a page left open checks', async () => {
+    const mine = await newGuest();
+    const response = await call(list, { cookie: mine.cookie });
+    expect(timelapseListSchema.parse(await response.json()).accountId).toBe(mine.id);
+  });
+
   it('are saved once, however often they are sent', async () => {
     const mine = await newGuest();
     const video = videoOf(await session(mine));

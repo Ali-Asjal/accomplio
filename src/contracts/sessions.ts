@@ -112,6 +112,8 @@ export const sessionSchema = z.object({
   milestoneTitle: z.string().nullable(),
   /** Its goal's, or its own without a goal. */
   tag: z.string().nullable(),
+  /** Whether the camera was used. Its footage may since have been deleted. */
+  captureMode: z.enum(['NONE', 'FRAMES', 'RECORDER']),
   segments: z.array(
     z.object({ startedAt: z.iso.datetime(), endedAt: z.iso.datetime().nullable() }),
   ),
@@ -120,6 +122,8 @@ export const sessionSchema = z.object({
 export const sessionResponseSchema = z.object({ session: sessionSchema });
 
 export const sessionListSchema = z.object({
+  /** Whose they are. A page can stay open after its browser signs in to another account. */
+  accountId: z.string(),
   sessions: z.array(sessionSchema),
   /** The server's clock, so that a running timer is right even if the browser's is not. */
   now: z.iso.datetime(),
