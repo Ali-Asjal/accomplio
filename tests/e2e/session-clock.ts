@@ -44,6 +44,7 @@ export async function takeSessionClock(page: Page) {
       goalColor: null,
       milestoneTitle: null,
       tag: null,
+      captureMode: 'NONE',
       ...about,
       status: state.status,
       startedAt: iso(state.startedAt),
@@ -60,7 +61,9 @@ export async function takeSessionClock(page: Page) {
     const action = new URL(request.url()).pathname.split('/')[5] as SessionAction | undefined;
     if (request.method() === 'GET') {
       const one = session();
-      await route.fulfill({ json: { sessions: one ? [one] : [], now: iso(now) } });
+      await route.fulfill({
+        json: { accountId: 'someone', sessions: one ? [one] : [], now: iso(now) },
+      });
       return;
     }
     const body = (request.postDataJSON() ?? {}) as StartSession & { endedAt?: string };

@@ -153,6 +153,15 @@ describe('a session', () => {
     expect(await sessionsOf(guest)).toEqual([recovered]);
   });
 
+  it('are listed with the account they belong to, which a page left open checks', async () => {
+    const guest = await newGuest();
+    const listOf = async (one: Guest) =>
+      sessionListSchema.parse(await (await read(getSessions, one, '/sessions')).json());
+
+    expect((await listOf(guest)).accountId).toBe(guest.id);
+    expect((await listOf(other)).accountId).toBe(other.id);
+  });
+
   it('notes that frames are being saved, only for its owner', async () => {
     const guest = await newGuest();
     const { id } = await started(guest);
@@ -170,6 +179,7 @@ describe('a session', () => {
     expect(await saved()).toMatchObject({ captureMode: 'NONE' });
     expect((await note(guest.cookie, 'FRAMES')).status).toBe(200);
     expect(await saved()).toMatchObject({ captureMode: 'FRAMES' });
+    expect(await sessionsOf(guest)).toEqual([expect.objectContaining({ captureMode: 'FRAMES' })]);
   });
 
   it('never ends in the future', async () => {

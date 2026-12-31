@@ -34,6 +34,17 @@ async function noteRender(render: Render) {
 }
 
 /**
+ * Another tab can sign this browser in to a different account while this page stays open. The server
+ * then answers for that one, which has none of these sessions, so all the footage would look left
+ * over.
+ */
+function checkOwner(store: FrameStore, accountId: string) {
+  if (accountId !== store.ownerId) {
+    throw new Error('This browser is signed in to another account.');
+  }
+}
+
+/**
  * Deletes footage of sessions that are gone, such as ones deleted on another device, then sends the
  * details of new clips and removes those of deleted ones. Each list is read after the one it is
  * checked against, so that nothing new looks left over.
@@ -42,7 +53,8 @@ export async function tidyFootage(store: FrameStore) {
   const captures = await store.list();
   if (captures.length > 0) {
     const response = await send('/sessions');
-    const { sessions } = sessionListSchema.parse(await response.json());
+    const { accountId, sessions } = sessionListSchema.parse(await response.json());
+    checkOwner(store, accountId);
     const kept = new Set(sessions.map((session) => session.id));
     for (const { sessionId } of captures) {
       if (!kept.has(sessionId)) await store.remove(sessionId);
@@ -50,7 +62,8 @@ export async function tidyFootage(store: FrameStore) {
   }
 
   const response = await send('/timelapses');
-  const { timelapses } = timelapseListSchema.parse(await response.json());
+  const { accountId, timelapses } = timelapseListSchema.parse(await response.json());
+  checkOwner(store, accountId);
   const renders = await store.renders();
   const noted = new Set(timelapses.map((one) => one.id));
   const held = new Set(renders.map((one) => one.id));

@@ -5,7 +5,7 @@ import { listSessions, startSession } from '@/server/services/sessions';
 export const GET = apiRoute(async ({ userId, request }) => {
   const { since } = readQuery(request, sessionListQuerySchema);
   const sessions = await listSessions(userId, since);
-  return Response.json({ sessions, now: new Date().toISOString() });
+  return Response.json({ accountId: userId, sessions, now: new Date().toISOString() });
 });
 
 export const POST = apiRoute(async ({ userId, request }) => {
