@@ -165,7 +165,8 @@ function createAuth() {
       // In the database, because serverless instances don't share memory.
       storage: 'database',
       customRules: {
-        '/sign-in/anonymous': { window: 600, max: attemptLimit('AUTH_GUEST_LIMIT', 5) },
+        // People in one office or on one campus often share an address.
+        '/sign-in/anonymous': { window: 600, max: attemptLimit('AUTH_GUEST_LIMIT', 30) },
         '/sign-up/email': emailLimit(5),
         '/sign-in/email': emailLimit(10),
         '/request-password-reset': emailLimit(5),

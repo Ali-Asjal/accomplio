@@ -2,6 +2,7 @@
   "name": "accomplio",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A web-first focus hub: time blocking, goals with milestones, and private webcam timelapses.",
   "type": "module",
   "engines": {

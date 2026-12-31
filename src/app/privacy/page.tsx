@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/ui/logo';
+import { issues, privateReport } from '@/features/landing/links';
 import { mailSettings } from '@/server/env';
 
 export const metadata: Metadata = {
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 
 /** Change this along with the words below. */
 const updated = '31 December 2026';
+
+const linkClasses = 'underline underline-offset-4 hover:text-muted-foreground';
 
 /** What is kept, and for how long. */
 const kept: { what: string; how: string }[] = [
@@ -145,8 +148,23 @@ export default function PrivacyPage() {
 
       <Section title="Your choices">
         <p>
-          In Settings you can connect or remove ways to sign in, download everything your account
-          keeps, or delete the account. Deleting it happens at once and can’t be undone.
+          In Settings you can connect or remove ways to sign in, download your goals, calendar,
+          sessions and timelapse details, or delete the account. Deleting it happens at once and
+          can’t be undone.
+        </p>
+      </Section>
+
+      <Section title="Questions">
+        <p>
+          Ask in{' '}
+          <a href={issues} rel="noreferrer" className={linkClasses}>
+            an issue on GitHub
+          </a>
+          , which anyone can read. For something private, such as a security problem,{' '}
+          <a href={privateReport} rel="noreferrer" className={linkClasses}>
+            write a private report
+          </a>{' '}
+          instead. Both need a GitHub account.
         </p>
       </Section>
 

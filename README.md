@@ -7,9 +7,11 @@ A web-first focus hub: time blocking, goals with milestones, and private webcam 
 **[See what it does](https://accomplio.co)**, then choose **Try Accomplio** and
 **Continue as guest**. It needs no account, and starts with sample goals and a planned week.
 
-![A week in the calendar, with planned blocks and the time worked on each](docs/images/calendar.png)
+![A block is moved to another day in the calendar, a milestone is ticked off, the month’s focus shows in the stats, and a session starts with its timer running](docs/images/demo.gif)
 
 ## What it does
+
+![A week in the calendar, with planned blocks and the time worked on each](docs/images/calendar.png)
 
 - **Plan:** drag blocks around a day, week or month, by pointer, touch or keyboard. Repeats can be
   changed for one day, the days that follow or all of them.
@@ -124,7 +126,8 @@ See [`docs/deployment.md`](docs/deployment.md) and [`docs/privacy.md`](docs/priv
 
 The last two need a running, migrated database.
 
-`npm run screens` retakes the pictures on the landing page from the running app, with sample data.
+`npm run screens` retakes the pictures on the landing page, the one for shared links and the moving one
+above from the running app, with sample data.
 Run it, beside `npm run dev`, after a change to how those pages look.
 
 ## Credits
@@ -132,3 +135,9 @@ Run it, beside `npm run dev`, after a change to how those pages look.
 Camera-based timelapse recording and aspects of its UI presentation were inspired by
 [Latent](https://trylatent.co/), an iOS focus-timelapse app. Accomplio is independently developed and is
 not affiliated with or endorsed by Latent.
+
+## Licence
+
+[MIT](LICENSE). Two typefaces have their own: Instrument Serif is under the
+[SIL Open Font License](public/fonts/instrument-serif-OFL.txt), and Satoshi isn't in the repository.
+Report security problems [privately](SECURITY.md).
