@@ -5,7 +5,7 @@ import { useStoredChoice } from '@/components/layout/browser-state';
 import { clocks, formatHour, formatMinute, formatSpan } from '@/domain/schedule/blocks';
 
 export function useClock() {
-  return useStoredChoice('intent:clock', clocks, '24');
+  return useStoredChoice('accomplio:clock', clocks, '24');
 }
 
 /** Writes times by the chosen clock. */

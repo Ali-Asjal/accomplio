@@ -15,7 +15,7 @@ way to keep what they made.
   can't add a way in of their own. Guests are exempt, having no way to sign in again. A password
   needs no such rule, since its link goes to the owner's address.
 - **Signing in joins accounts only by address,** as before: the other site has confirmed it, and so
-  has Intent. This setting doesn't loosen that.
+  has Accomplio. This setting doesn't loosen that.
 - **A password is added by mail,** through "Forgot password?", so no new way to set one is needed.
 - **Removing a way to sign in goes through `/api/v1`,** not Better Auth's own address, which is
   switched off. Only methods that work on this site count towards the one that has to remain, so a

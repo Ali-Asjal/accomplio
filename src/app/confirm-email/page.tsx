@@ -4,7 +4,7 @@ import { AccountPage } from '@/features/auth/account-page';
 import { ConfirmEmail } from '@/features/auth/confirm-email';
 import { mailSettings } from '@/server/env';
 
-export const metadata: Metadata = { title: 'Confirm your email · Intent' };
+export const metadata: Metadata = { title: 'Confirm your email · Accomplio' };
 
 export default function ConfirmEmailPage() {
   if (!mailSettings()) notFound();

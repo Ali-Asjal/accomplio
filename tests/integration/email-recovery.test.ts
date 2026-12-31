@@ -64,7 +64,7 @@ describe('confirming an address', () => {
 
     const messages = await mailTo(email);
     expect(messages.map((message) => message.subject)).toEqual(
-      Array(2).fill('Confirm your email address for Intent'),
+      Array(2).fill('Confirm your email address for Accomplio'),
     );
     const confirmed = await confirm(tokenIn(messages[1]));
     expect(confirmed.status).toBe(200);
@@ -131,7 +131,7 @@ describe('choosing a new password', () => {
       answers.push([response.status, await response.json()]);
     }
     expect(answers[0]).toEqual(answers[1]);
-    expect((await mailTo(email)).at(-1)?.subject).toBe('Choose a new password for Intent');
+    expect((await mailTo(email)).at(-1)?.subject).toBe('Choose a new password for Accomplio');
     expect(await mailTo(unknown)).toEqual([]);
   });
 

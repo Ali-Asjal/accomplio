@@ -38,17 +38,17 @@ describe('how mail is sent', () => {
     vi.stubEnv('BETTER_AUTH_URL', 'http://localhost:3000');
     vi.stubEnv('MAIL_OUTBOX', '.mail');
     vi.stubEnv('RESEND_API_KEY', 'a-key');
-    vi.stubEnv('MAIL_FROM', 'Intent <hello@example.com>');
+    vi.stubEnv('MAIL_FROM', 'Accomplio <hello@example.com>');
   });
 
-  const throughResend = { kind: 'resend', key: 'a-key', from: 'Intent <hello@example.com>' };
+  const throughResend = { kind: 'resend', key: 'a-key', from: 'Accomplio <hello@example.com>' };
 
   it('is to a folder on this machine, even with a key', () => {
     expect(mailSettings()).toEqual({ kind: 'outbox', folder: '.mail' });
   });
 
   it('is never to a folder on a real site, which would keep people’s links', () => {
-    vi.stubEnv('BETTER_AUTH_URL', 'https://intent.example');
+    vi.stubEnv('BETTER_AUTH_URL', 'https://accomplio.example');
     expect(mailSettings()).toEqual(throughResend);
     vi.stubEnv('RESEND_API_KEY', '');
     expect(mailSettings()).toBeNull();

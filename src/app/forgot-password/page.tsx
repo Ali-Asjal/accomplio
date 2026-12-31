@@ -4,7 +4,7 @@ import { AccountPage } from '@/features/auth/account-page';
 import { ForgotPassword } from '@/features/auth/forgot-password';
 import { mailSettings } from '@/server/env';
 
-export const metadata: Metadata = { title: 'Forgot password · Intent' };
+export const metadata: Metadata = { title: 'Forgot password · Accomplio' };
 
 export default function ForgotPasswordPage() {
   if (!mailSettings()) notFound();

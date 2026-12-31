@@ -50,16 +50,17 @@ export function SiteHeader({ entry }: Readonly<{ entry: Entry }>) {
       ref={header}
       className="landing-header fixed inset-x-0 top-0 z-40 border-b bg-background pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]"
     >
-      <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-8 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 max-w-[90rem] items-center gap-3 px-5 sm:gap-8 sm:px-8 lg:px-12">
         <Link
           href="/"
-          aria-label="Intent, to the top"
+          aria-label="Accomplio, to the top"
           className="flex items-center gap-2.5 rounded-lg"
         >
           <span aria-hidden>
             <Logo className="size-8" line={22} />
           </span>
-          <span className="editorial text-2xl">Intent</span>
+          {/* The narrowest phones have no room for the name beside the buttons. */}
+          <span className="editorial text-2xl max-[22rem]:hidden">Accomplio</span>
         </Link>
         <nav
           aria-label="Site"

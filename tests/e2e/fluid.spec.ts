@@ -92,7 +92,7 @@ test('a slow save does not close the question about another block', async ({ pag
   await settled(page);
   // A reload before the last reply sends the changes again, which can outlast the check below.
   await expect
-    .poll(() => page.evaluate(() => window.sessionStorage.getItem('intent:outbox')))
+    .poll(() => page.evaluate(() => window.sessionStorage.getItem('accomplio:outbox')))
     .toBeNull();
   await page.reload();
   await expect(blockNamed(page, 'Gym')).toContainText('15:00 – 16:00');
@@ -217,7 +217,7 @@ test('changes still waiting show as soon as the page is reloaded', async ({ page
 
   // Each is saved once, and nothing comes back.
   await expect
-    .poll(() => page.evaluate(() => window.sessionStorage.getItem('intent:outbox')), {
+    .poll(() => page.evaluate(() => window.sessionStorage.getItem('accomplio:outbox')), {
       timeout: 20_000,
     })
     .toBeNull();

@@ -61,7 +61,7 @@ export function Hero({ entry }: Readonly<{ entry: Entry }>) {
             urgent
             screen={week}
             phone={dayPhone}
-            alt="A week in Intent’s calendar, with blocks coloured by goal. Monday to Wednesday show how long was worked in each morning’s block, and a red line marks the time."
+            alt="A week in Accomplio’s calendar, with blocks coloured by goal. Monday to Wednesday show how long was worked in each morning’s block, and a red line marks the time."
             sizes="(max-width: 90rem) 94vw, 84rem"
           />
           <span aria-hidden className="landing-lit absolute inset-x-0 top-0" />

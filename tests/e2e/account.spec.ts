@@ -29,7 +29,7 @@ test('a guest keeps their work by creating an account', async ({ page }) => {
   await field(page, 'Password').press('Enter');
   await expect(page.getByRole('heading', { name: 'Check your mail' })).toBeFocused();
 
-  await page.goto(await linkTo(email, 'Keep your Intent account'));
+  await page.goto(await linkTo(email, 'Keep your Accomplio account'));
   expect(await violations(page)).toEqual([]);
   await page.getByRole('button', { name: 'Keep this account' }).click();
   await expect(page.getByRole('heading', { name: 'Account created' })).toBeFocused();

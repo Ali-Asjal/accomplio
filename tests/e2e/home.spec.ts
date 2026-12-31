@@ -17,7 +17,7 @@ test('says what is on now and what is next', async ({ page }) => {
   // 22 December 2026 is a Tuesday.
   await page.clock.setFixedTime(new Date('2026-12-22T09:30:00'));
   await continueAsGuest(page, { home: true });
-  await expect(page).toHaveTitle('Home · Intent');
+  await expect(page).toHaveTitle('Home · Accomplio');
   await expect(page.getByRole('main')).toContainText('Tuesday 22 December');
 
   const date = '2026-12-22';

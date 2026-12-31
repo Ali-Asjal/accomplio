@@ -61,7 +61,7 @@ const inStore = (page: Page, store: 'frames' | 'renders') =>
   page.evaluate(
     (name) =>
       new Promise<number>((resolve, reject) => {
-        const opening = indexedDB.open('intent-media');
+        const opening = indexedDB.open('accomplio-media');
         opening.onerror = () => {
           reject(new Error('Could not open'));
         };
@@ -95,7 +95,7 @@ export async function recordScene(
   browser: Browser,
   account: BrowserContextOptions['storageState'],
 ) {
-  const folder = await mkdtemp(join(tmpdir(), 'intent-scene-'));
+  const folder = await mkdtemp(join(tmpdir(), 'accomplio-scene-'));
   const film = join(folder, 'scene.mjpeg');
   const stills = await filmScene(browser, film);
   const recorder = await chromium.launch({
@@ -170,7 +170,7 @@ export async function fillGallery(
   await page.evaluate(
     ({ all, frames }) =>
       new Promise<void>((resolve, reject) => {
-        const opening = indexedDB.open('intent-media');
+        const opening = indexedDB.open('accomplio-media');
         opening.onsuccess = () => {
           const change = opening.result.transaction(['captures', 'renders'], 'readwrite');
           const captures = change.objectStore('captures');

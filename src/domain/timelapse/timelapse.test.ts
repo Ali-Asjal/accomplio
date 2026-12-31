@@ -96,6 +96,6 @@ describe('the shape of a video', () => {
 });
 
 it('names a download by date and shape only', () => {
-  expect(fileName('2026-12-24', '9:16', 'video/mp4')).toBe('intent-2026-12-24-9x16.mp4');
-  expect(fileName('2026-12-24', '1:1', 'video/webm')).toBe('intent-2026-12-24-1x1.webm');
+  expect(fileName('2026-12-24', '9:16', 'video/mp4')).toBe('accomplio-2026-12-24-9x16.mp4');
+  expect(fileName('2026-12-24', '1:1', 'video/webm')).toBe('accomplio-2026-12-24-1x1.webm');
 });

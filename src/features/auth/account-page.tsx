@@ -10,7 +10,7 @@ export function AccountPage({ title, intro, children }: Readonly<AccountPageProp
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 p-6">
       <div className="flex flex-col items-start gap-4">
-        <Link href="/" aria-label="Intent, to the start">
+        <Link href="/" aria-label="Accomplio, to the start">
           <Logo className="size-14" line={16} />
         </Link>
         <h1 className="editorial text-5xl">{title}</h1>

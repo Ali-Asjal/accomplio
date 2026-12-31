@@ -195,7 +195,9 @@ describe('a guest who asks to keep the account with an email address', () => {
     const response = await ask(cookie, owner.email.toUpperCase());
 
     expect([response.status, await response.json()]).toEqual([200, { status: true }]);
-    expect((await mailTo(owner.email)).at(-1)?.subject).toBe('You already have an Intent account');
+    expect((await mailTo(owner.email)).at(-1)?.subject).toBe(
+      'You already have an Accomplio account',
+    );
     expect((await userOf(id)).isAnonymous).toBe(true);
   });
 

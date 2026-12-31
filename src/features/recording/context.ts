@@ -16,7 +16,7 @@ export function useRecording() {
   return useSyncExternalStore(recorder.subscribe, recorder.getState, () => idle);
 }
 
-const channelName = 'intent:sessions';
+const channelName = 'accomplio:sessions';
 
 /** Tells other tabs that a session changed, so that the one recording can follow it. */
 export function announceSessions() {

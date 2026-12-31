@@ -4,7 +4,7 @@ import { preload } from 'react-dom';
 import { LandingPage } from '@/features/landing/landing-page';
 import { currentUser } from '@/server/auth/session';
 
-const title = 'Intent: plan your time, move goals forward';
+const title = 'Accomplio: plan your time, move goals forward';
 const description =
   'Plan your goals on a calendar, work on them in focus sessions, and record an optional timelapse of the work. Recordings stay in your browser.';
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', siteName: 'Intent', url: '/', title, description },
+  openGraph: { type: 'website', siteName: 'Accomplio', url: '/', title, description },
   twitter: { card: 'summary_large_image', title, description },
 };
 

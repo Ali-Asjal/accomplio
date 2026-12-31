@@ -1,6 +1,6 @@
 # Media benchmarks
 
-Prototypes that decide how Intent captures and renders timelapses. They are not part of the app.
+Prototypes that decide how Accomplio captures and renders timelapses. They are not part of the app.
 Results are in [`docs/benchmarks/`](../../docs/benchmarks/).
 
 Needs Google Chrome (set `CHROME_PATH` if it is elsewhere), `ffmpeg` and `ffprobe`. The memory

@@ -52,7 +52,7 @@ export function Tour({ pictures }: Readonly<{ pictures: Pictures }>) {
         {texts[place]}
       </p>
       <AppWindow
-        label="Intent, to look around in"
+        label="Accomplio, to look around in"
         pictures={pictures}
         screen={screen}
         onScreen={setScreen}

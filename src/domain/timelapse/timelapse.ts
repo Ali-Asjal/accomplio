@@ -104,4 +104,4 @@ export const bitrateFor = (width: number, height: number) =>
 
 /** A name for the downloaded file. Never the title, which could be private. */
 export const fileName = (date: string, aspectRatio: AspectRatio, mimeType: string) =>
-  `intent-${date}-${aspectRatio.replace(':', 'x')}.${mimeType.includes('webm') ? 'webm' : 'mp4'}`;
+  `accomplio-${date}-${aspectRatio.replace(':', 'x')}.${mimeType.includes('webm') ? 'webm' : 'mp4'}`;

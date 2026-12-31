@@ -4,7 +4,7 @@ import { goalColors } from '@/domain/goals/goal';
 import { blockKinds, repeats } from '@/domain/schedule/blocks';
 import type { BlockRequest } from './requests';
 
-const key = 'intent:outbox';
+const key = 'accomplio:outbox';
 
 const goalColor = z.enum(goalColors).nullable();
 const scope = z.enum(['day', 'future', 'all']);

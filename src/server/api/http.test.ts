@@ -17,7 +17,7 @@ describe('a route that fails', () => {
     const lines: string[] = [];
     vi.spyOn(console, 'error').mockImplementation((line: string) => void lines.push(line));
 
-    const reply = await failing(new Request(`https://intent.test${path}`), {
+    const reply = await failing(new Request(`https://accomplio.test${path}`), {
       params: Promise.resolve(params),
     });
 

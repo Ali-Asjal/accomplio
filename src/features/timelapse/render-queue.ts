@@ -94,7 +94,7 @@ export function createRenderQueue({ ownerId, store, renderer, findSession, onSav
     queue = queue.then(async () => {
       try {
         if (cancelled()) return;
-        await navigator.locks.request(`intent:render:${sessionId}`, () =>
+        await navigator.locks.request(`accomplio:render:${sessionId}`, () =>
           render(sessionId, signal),
         );
         if (!cancelled()) set(sessionId, null);

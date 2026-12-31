@@ -52,7 +52,7 @@ export async function upgradeGuest(userId: string, profile: ProviderProfile) {
       isAnonymous: false,
       email: profile.email.toLowerCase(),
       emailVerified: true,
-      name: profile.name?.trim() || 'Intent user',
+      name: profile.name?.trim() || 'Accomplio user',
       image: profile.image ?? null,
     },
   });

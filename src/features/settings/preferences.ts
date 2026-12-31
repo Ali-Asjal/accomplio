@@ -7,7 +7,7 @@ import { timerModes } from '@/domain/sessions/timer';
 
 /** The length a new session is offered. `0` runs until it is finished. */
 export function useSessionLength() {
-  const [stored, setStored] = useStoredText('intent:session-length');
+  const [stored, setStored] = useStoredText('accomplio:session-length');
   const setLength = (minutes: number) => {
     setStored(String(minutes));
   };
@@ -15,16 +15,16 @@ export function useSessionLength() {
 }
 
 export function useShowSessions() {
-  return useStoredFlag('intent:show-sessions', true);
+  return useStoredFlag('accomplio:show-sessions', true);
 }
 
 /** The way of timing that was chosen last, which a new session starts with. */
 export function useTimerMode() {
-  return useStoredChoice('intent:timer', timerModes, 'STOPWATCH');
+  return useStoredChoice('accomplio:timer', timerModes, 'STOPWATCH');
 }
 
 export function usePomodoro() {
-  const [stored, setStored] = useStoredText('intent:pomodoro');
+  const [stored, setStored] = useStoredText('accomplio:pomodoro');
   const setPomodoro = (pomodoro: Pomodoro) => {
     setStored(writePomodoro(pomodoro));
   };
@@ -33,9 +33,9 @@ export function usePomodoro() {
 
 /** Whether the next round of a pomodoro begins by itself after a break. */
 export function useAutoRounds() {
-  return useStoredFlag('intent:auto-rounds', true);
+  return useStoredFlag('accomplio:auto-rounds', true);
 }
 
 export function useTimerSound() {
-  return useStoredFlag('intent:timer-sound', true);
+  return useStoredFlag('accomplio:timer-sound', true);
 }

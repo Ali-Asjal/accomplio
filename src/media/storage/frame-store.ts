@@ -92,7 +92,7 @@ export interface FrameStore {
 }
 
 const open = () =>
-  openDB<Schema>('intent-media', 2, {
+  openDB<Schema>('accomplio-media', 2, {
     upgrade(database, oldVersion) {
       if (oldVersion < 1) {
         database

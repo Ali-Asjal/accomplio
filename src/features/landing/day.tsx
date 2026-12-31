@@ -21,7 +21,7 @@ const promises: { Icon: typeof CameraOff; title: string; text: ReactNode }[] = [
   {
     Icon: MicOff,
     title: 'Pictures only, no sound',
-    text: 'Intent saves still pictures. It never records audio or asks for your microphone.',
+    text: 'Accomplio saves still pictures. It never records audio or asks for your microphone.',
   },
   {
     Icon: HardDrive,
@@ -113,7 +113,7 @@ export function Day() {
                   A timer says how long you worked. A timelapse shows it.
                 </p>
                 <p>
-                  With the camera on, Intent takes a still picture about once a second, and puts
+                  With the camera on, Accomplio takes a still picture about once a second, and puts
                   them together into a short clip when you finish. It is there to keep you
                   accountable, and to let you look back on what you really did.
                 </p>
@@ -175,7 +175,7 @@ export function Day() {
             className="sm:pb-28"
           >
             <div className="mt-10 sm:mt-12">
-              <SessionsWindow label="Finished sessions in Intent" pictures={pictures} />
+              <SessionsWindow label="Finished sessions in Accomplio" pictures={pictures} />
             </div>
           </Chapter>
         </div>
