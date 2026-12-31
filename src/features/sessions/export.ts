@@ -19,5 +19,5 @@ export function downloadSessions(sessions: readonly Session[], now: number) {
     ]),
   ]);
   // The mark at the start tells spreadsheets the file is UTF-8.
-  saveFile(new Blob(['\uFEFF', csv], { type: 'text/csv' }), 'intent-sessions.csv');
+  saveFile(new Blob(['\uFEFF', csv], { type: 'text/csv' }), 'accomplio-sessions.csv');
 }

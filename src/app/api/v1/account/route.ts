@@ -5,7 +5,7 @@ import { deleteAccount, exportAccount } from '@/server/services/account';
 export const GET = apiRoute(async ({ userId }) =>
   Response.json(await exportAccount(userId), {
     headers: {
-      'content-disposition': 'attachment; filename="intent-data.json"',
+      'content-disposition': 'attachment; filename="accomplio-data.json"',
       'cache-control': 'no-store',
     },
   }),

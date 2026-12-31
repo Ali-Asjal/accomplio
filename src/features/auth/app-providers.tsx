@@ -22,7 +22,8 @@ async function forget(userId: string) {
     .removeAll()
     .catch(() => null);
   for (const storage of [window.localStorage, window.sessionStorage]) {
-    for (const key of Object.keys(storage)) if (key.startsWith('intent:')) storage.removeItem(key);
+    for (const key of Object.keys(storage))
+      if (key.startsWith('accomplio:')) storage.removeItem(key);
   }
   // The server has already ended the session, so this only clears the cookie.
   await signOut();

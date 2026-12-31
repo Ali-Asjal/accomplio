@@ -10,7 +10,7 @@ try {
   // CI sets the variables directly.
 }
 
-const outbox = await mkdtemp(join(tmpdir(), 'intent-mail-'));
+const outbox = await mkdtemp(join(tmpdir(), 'accomplio-mail-'));
 process.env.MAIL_OUTBOX = outbox;
 
 // Next.js runs this once an answer has gone out, which needs a running server.

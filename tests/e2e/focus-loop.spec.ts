@@ -47,7 +47,7 @@ test('a plan is started from the start dialog, and shows the work done on it', a
   await expect(view).toContainText('left');
   await expect(page).toHaveTitle(/left · API routes$/);
   await finish(page);
-  await expect(page).toHaveTitle('Today · Intent');
+  await expect(page).toHaveTitle('Today · Accomplio');
   await expect(dock(page).getByRole('button', { name: 'Start session' })).toBeFocused();
 
   const block = blockNamed(page, 'API routes');

@@ -234,7 +234,7 @@ test('a timed session counts down, and the history can be exported', async ({ pa
   await page.getByRole('link', { name: 'Settings' }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: /Session history/ }).click();
-  expect((await download).suggestedFilename()).toBe('intent-sessions.csv');
+  expect((await download).suggestedFilename()).toBe('accomplio-sessions.csv');
 });
 
 test('the length is set on the dial, where the top means open-ended', async ({ page }) => {

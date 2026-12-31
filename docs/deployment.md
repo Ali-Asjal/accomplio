@@ -1,6 +1,6 @@
 # Deployment
 
-Intent runs on Vercel with a Neon Postgres database. `vercel.json` holds the build command, which
+Accomplio runs at [accomplio.co](https://accomplio.co), on Vercel with a Neon Postgres database. `vercel.json` holds the build command, which
 applies database migrations before building, and a daily clean-up.
 
 ## First deployment
@@ -14,7 +14,7 @@ applies database migrations before building, and a daily clean-up.
    | Name                                       | Environment         | Value                                  |
    | ------------------------------------------ | ------------------- | -------------------------------------- |
    | `BETTER_AUTH_SECRET`                       | Production, Preview | A long random value, different in each |
-   | `BETTER_AUTH_URL`                          | Production          | The address, such as `https://…`       |
+   | `BETTER_AUTH_URL`                          | Production          | `https://accomplio.co`                 |
    | `CRON_SECRET`                              | Production          | A long random value                    |
    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Production          | From the Google OAuth client           |
    | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Production          | From the GitHub OAuth app              |
@@ -35,17 +35,39 @@ applies database migrations before building, and a daily clean-up.
 
 `.env.example` shows how to make a random value.
 
+## Domain
+
+`accomplio.co` is registered at GoDaddy, which also holds its DNS records.
+
+1. In the Vercel project's Domains settings, add `accomplio.co` for Production, and
+   `www.accomplio.co` redirecting to it.
+2. At GoDaddy, remove the parked `A` records and any forwarding, then create the records that Vercel
+   shows. Leave the `NS` records alone.
+3. Wait until Vercel shows both as valid. It makes the certificates itself.
+
+To move a site that is already in use, do the rest together, because sign-in works at one address
+only:
+
+4. Google takes several redirect URIs, so add the new one and leave the old one until the end.
+   Change the home page, privacy policy and authorised domain on the Branding page too.
+5. Set `BETTER_AUTH_URL` to the new address and deploy again.
+6. Change the homepage and callback of the GitHub OAuth app.
+7. Make the `vercel.app` address redirect to the new one, in the same Domains settings. Then run the
+   clean-up from the Cron Jobs page, because Vercel's schedule doesn't follow redirects.
+
+Recordings stay in the browser under the old address, so download clips before the last step. See
+[ADR 19](adr/0019-name-and-address.md).
+
 ## Mail
 
 Signing in with an email address and password needs mail, to confirm addresses and replace forgotten
 passwords. Until it is set up, the sign-in page offers only Google, GitHub and guests. An account made
 with a password before then can't be opened, but keeps everything.
 
-It needs a domain of your own. A `vercel.app` address can't send mail.
-
-1. Make a Resend account, add the domain and create the DNS records it lists.
+1. Make a Resend account, add `accomplio.co` and create the DNS records it lists at GoDaddy.
 2. Make an API key that can only send, and put it in `RESEND_API_KEY`.
-3. Set `MAIL_FROM` to a sender on that domain, such as `Intent <hello@example.com>`.
+3. Set `MAIL_FROM` to `Accomplio <hello@accomplio.co>`. Answers to it go nowhere until that address
+   has a mailbox.
 4. Keep click and open tracking off for the domain, so that links go straight to the site.
 5. Change the date on the privacy page, which names Resend by itself once mail is set up.
 6. Deploy again, then check the last lines of the list below.
@@ -59,6 +81,7 @@ Google and GitHub return to one fixed address and mail is set up for production.
 ## Checks after a deployment
 
 - Enter as a guest. The calendar shows a sample week on the right days.
+- `www.accomplio.co` and the `vercel.app` address lead to `accomplio.co`.
 - Create a goal, plan a repeating week and finish a session on it.
 - Sign in with Google and with GitHub, and out again.
 - Run the clean-up from the Cron Jobs page in Vercel. It answers 200.

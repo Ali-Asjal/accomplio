@@ -85,7 +85,7 @@ describe('creating an account with an email address', () => {
     expect(shapes[2]).toEqual(shapes[0]);
 
     expect((await mailTo(email)).slice(1).map((message) => message.subject)).toEqual(
-      Array(2).fill('You already have an Intent account'),
+      Array(2).fill('You already have an Accomplio account'),
     );
     expect((await signIn({ email, password: 'another password' })).status).toBe(401);
     await db().user.deleteMany({ where: { email: other } });

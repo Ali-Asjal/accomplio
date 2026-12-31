@@ -6,7 +6,7 @@ import { sendLater } from './send-later';
 const later: (() => Promise<void>)[] = [];
 vi.mock('next/server', () => ({ after: (work: () => Promise<void>) => later.push(work) }));
 
-const site = 'https://intent.example';
+const site = 'https://accomplio.example';
 const message = { to: 'ada@example.com', subject: 'Hello', text: 'Words', html: '<p>Words</p>' };
 
 afterEach(() => {
@@ -32,14 +32,14 @@ describe('sending through Resend', () => {
   it('posts the message with the key', async () => {
     const ask = vi.fn<typeof fetch>(() => Promise.resolve(Response.json({ id: '1' })));
     vi.stubGlobal('fetch', ask);
-    await resend({ key: 'a-key', from: 'Intent <hello@intent.example>' }).send(message);
+    await resend({ key: 'a-key', from: 'Accomplio <hello@accomplio.example>' }).send(message);
 
     const [url, init] = ask.mock.calls[0] ?? [];
     expect(url).toBe('https://api.resend.com/emails');
     expect(init?.method).toBe('POST');
     expect(new Headers(init?.headers).get('authorization')).toBe('Bearer a-key');
     expect(JSON.parse(init?.body as string)).toEqual({
-      from: 'Intent <hello@intent.example>',
+      from: 'Accomplio <hello@accomplio.example>',
       ...message,
     });
   });

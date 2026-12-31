@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { MessagePage } from '@/components/ui/message-page';
 
-export const metadata: Metadata = { title: 'Page not found · Intent' };
+export const metadata: Metadata = { title: 'Page not found · Accomplio' };
 
 export default function NotFound() {
   return (

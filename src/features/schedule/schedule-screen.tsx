@@ -74,7 +74,7 @@ export function ScheduleScreen() {
   const today = now && toLocalDate(now);
   const localNow = now && today && { date: today, minute: now.getHours() * 60 + now.getMinutes() };
   const [view, setView] = useStoredChoice<View>(
-    'intent:view',
+    'accomplio:view',
     views.map((one) => one.value),
     'day',
   );
@@ -125,8 +125,8 @@ export function ScheduleScreen() {
     days.includes(entry.date),
   );
   /** The type a new block starts as: whichever was added last. */
-  const [lastKind, setLastKind] = useStoredChoice('intent:kind', blockKinds, 'EVENT');
-  const [hidden, toggleHidden] = useStoredSet('intent:hidden');
+  const [lastKind, setLastKind] = useStoredChoice('accomplio:kind', blockKinds, 'EVENT');
+  const [hidden, toggleHidden] = useStoredSet('accomplio:hidden');
   const visible = [...compared.blocks, ...recorded].filter(
     (block) =>
       !hidden.has(kindKey(block.kind)) && !(block.goalId && hidden.has(goalKey(block.goalId))),

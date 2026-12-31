@@ -11,7 +11,7 @@ export function SidebarSection({
   children,
 }: Readonly<{ title: string; collapsible?: boolean; children: ReactNode }>) {
   const titleId = useId();
-  const [open, setOpen] = useStoredFlag(`intent:section:${title}`, true);
+  const [open, setOpen] = useStoredFlag(`accomplio:section:${title}`, true);
   const shown = !collapsible || open;
 
   return (

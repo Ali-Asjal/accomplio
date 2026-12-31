@@ -4,7 +4,7 @@ import { timelapseListSchema, type CreateTimelapse } from '@/contracts/timelapse
 import type { FrameStore, Render } from '@/media/storage/frame-store';
 import { send } from '../api-client';
 
-const deviceKey = 'intent:device';
+const deviceKey = 'accomplio:device';
 
 /** A random name for this browser, so that it knows which videos it holds. */
 export function deviceId() {

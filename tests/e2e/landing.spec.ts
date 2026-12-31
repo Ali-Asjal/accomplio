@@ -17,7 +17,7 @@ test('the front page asks no other site for anything, and says what it is', asyn
   await page.waitForLoadState('networkidle');
 
   expect([...origins]).toEqual([baseURL]);
-  await expect(page).toHaveTitle('Intent: plan your time, move goals forward');
+  await expect(page).toHaveTitle('Accomplio: plan your time, move goals forward');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Spend the day on purpose');
   for (const selector of [
     'meta[name="description"]',
@@ -25,6 +25,15 @@ test('the front page asks no other site for anything, and says what it is', asyn
     'link[rel="canonical"]',
   ]) {
     await expect(page.locator(selector), selector).toHaveCount(1);
+  }
+  // Search engines and shared links can't use an address without its site.
+  for (const [selector, attribute] of [
+    ['link[rel="canonical"]', 'href'],
+    ['meta[property="og:url"]', 'content'],
+    ['meta[property="og:image"]', 'content'],
+  ] as const) {
+    const address = await page.locator(selector).getAttribute(attribute);
+    expect(address, selector).toMatch(new RegExp(`^${baseURL ?? ''}(/|$)`));
   }
 });
 
@@ -42,20 +51,20 @@ test('its links and buttons lead where they say', async ({ page }) => {
     page.getByRole('main'),
     page.getByRole('contentinfo'),
   ]) {
-    await expect(area.getByRole('link', { name: 'Try Intent' })).toHaveAttribute(
+    await expect(area.getByRole('link', { name: 'Try Accomplio' })).toHaveAttribute(
       'href',
       '/sign-in',
     );
   }
   await expect(
     page.getByRole('banner').getByRole('link', { name: 'GitHub' }).first(),
-  ).toHaveAttribute('href', 'https://github.com/Ali-Asjal/intent');
+  ).toHaveAttribute('href', 'https://github.com/Ali-Asjal/accomplio');
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Latent' })).toHaveAttribute(
     'href',
     'https://trylatent.co/',
   );
 
-  await page.getByRole('main').getByRole('link', { name: 'Try Intent' }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Try Accomplio' }).click();
   await expect(page).toHaveURL('/sign-in');
   await expect(page.getByRole('button', { name: 'Continue as guest' })).toBeVisible();
 });
@@ -243,7 +252,7 @@ test('the studio edits its clip as the app does', async ({ page }) => {
 test('a theme chosen here changes the pictures, and is kept for the app', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
-  const week = page.getByRole('img', { name: /^A week in Intent/ });
+  const week = page.getByRole('img', { name: /^A week in Accomplio/ });
   // One of the three shows. The others are never fetched.
   await expect(week).toHaveCount(1);
   await expect(week).toHaveAttribute('src', /week-dark/);
@@ -275,7 +284,7 @@ async function showsPicture(window: Locator, name: RegExp) {
 
 test('the finished sessions change view with the buttons in the picture', async ({ page }) => {
   await page.goto('/');
-  const window = page.getByRole('group', { name: 'Finished sessions in Intent' });
+  const window = page.getByRole('group', { name: 'Finished sessions in Accomplio' });
   await showsPicture(window, /^The gallery of finished sessions/);
   // One of each, where the app has them: at the top on the right, inside the picture.
   const stats = window.getByRole('button', { name: 'Stats' });
@@ -304,7 +313,7 @@ test('each part of the app can be reached by its name and from inside the pictur
 }) => {
   await page.goto('/');
   const names = page.getByRole('group', { name: 'Places in the app' });
-  const window = page.getByRole('group', { name: 'Intent, to look around in' });
+  const window = page.getByRole('group', { name: 'Accomplio, to look around in' });
   const pictures = [
     ['Calendar', /^December in the calendar/],
     ['Goals', /^Goals as a list/],
@@ -322,7 +331,7 @@ test('each part of the app can be reached by its name and from inside the pictur
 
 test('the dock in the picture runs a session', async ({ page }) => {
   await page.goto('/');
-  const window = page.getByRole('group', { name: 'Intent, to look around in' });
+  const window = page.getByRole('group', { name: 'Accomplio, to look around in' });
   const dock = window.getByRole('region', { name: 'Focus session' });
   await dock.getByRole('button', { name: /session controls/i }).click();
   await expect(dock).toContainText('Focused today: 1h 18m of 3h planned');
@@ -389,7 +398,7 @@ test.describe('on a phone', () => {
 
   test('the bar in the picture leads around the app', async ({ page }) => {
     await page.goto('/');
-    const window = page.getByRole('group', { name: 'Intent, to look around in' });
+    const window = page.getByRole('group', { name: 'Accomplio, to look around in' });
     await window.getByRole('button', { name: 'Sessions', exact: true }).tap();
     await showsPicture(window, /^The gallery of finished sessions/);
     await window.getByRole('button', { name: 'Stats' }).tap();

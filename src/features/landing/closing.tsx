@@ -53,7 +53,7 @@ export function SiteFooter({ entry }: Readonly<{ entry: Entry }>) {
               <span aria-hidden>
                 <Logo className="size-7" line={22} />
               </span>
-              <span className="editorial text-xl">Intent</span>
+              <span className="editorial text-xl">Accomplio</span>
             </p>
             <nav aria-label="Footer">
               <ul className="flex flex-wrap justify-center gap-x-7 gap-y-3">
@@ -91,7 +91,7 @@ export function SiteFooter({ entry }: Readonly<{ entry: Entry }>) {
             >
               Latent
             </a>
-            , an iOS focus-timelapse app. Intent is independently developed and is not affiliated
+            , an iOS focus-timelapse app. Accomplio is independently developed and is not affiliated
             with or endorsed by Latent.
           </p>
         </div>

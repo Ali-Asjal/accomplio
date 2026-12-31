@@ -25,7 +25,7 @@ export function refusal(request: Request, error: { status?: number; code?: strin
     return { message: 'Too many attempts. Wait a few minutes and try again.' };
   }
   if (!error.status) {
-    return { message: 'Intent couldn’t be reached. Check your connection and try again.' };
+    return { message: 'Accomplio couldn’t be reached. Check your connection and try again.' };
   }
   switch (error.code) {
     case 'INVALID_EMAIL_OR_PASSWORD':
@@ -66,7 +66,7 @@ export function returnProblem(code: string | undefined, withEmail: boolean): Pro
           : 'This email already has an account. Sign in the way you did before.',
       };
     case 'email_not_found':
-      return { message: 'That account didn’t share an email address, which Intent needs.' };
+      return { message: 'That account didn’t share an email address, which Accomplio needs.' };
     default:
       return { message: failed['sign-in'] };
   }
@@ -82,10 +82,10 @@ export function linkProblem(code: string | undefined): Problem | null {
     case 'email_in_use':
       return {
         message:
-          'That address already has its own Intent account. To use that one, sign out and sign in to it.',
+          'That address already has its own Accomplio account. To use that one, sign out and sign in to it.',
       };
     case 'account_already_linked_to_different_user':
-      return { message: 'That account already opens another Intent account.' };
+      return { message: 'That account already opens another Accomplio account.' };
     case 'email_not_verified':
     case 'unable_to_link_account':
       return {

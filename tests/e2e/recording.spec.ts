@@ -30,7 +30,7 @@ const framesOnDisk = (page: Page) =>
   page.evaluate(
     () =>
       new Promise<number>((resolve, reject) => {
-        const opening = indexedDB.open('intent-media');
+        const opening = indexedDB.open('accomplio-media');
         opening.onerror = () => {
           reject(new Error('Could not open'));
         };

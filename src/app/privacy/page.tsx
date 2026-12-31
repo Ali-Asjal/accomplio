@@ -6,12 +6,12 @@ import { Logo } from '@/components/ui/logo';
 import { mailSettings } from '@/server/env';
 
 export const metadata: Metadata = {
-  title: 'Privacy · Intent',
-  description: 'What Intent keeps about you, where it is and how to delete it.',
+  title: 'Privacy · Accomplio',
+  description: 'What Accomplio keeps about you, where it is and how to delete it.',
 };
 
 /** Change this along with the words below. */
-const updated = '28 December 2026';
+const updated = '31 December 2026';
 
 /** What is kept, and for how long. */
 const kept: { what: string; how: string }[] = [
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start gap-10 p-6 sm:p-8 lg:py-16">
       <header className="flex flex-col items-start gap-4">
-        <Link href="/" aria-label="Intent, to the start">
+        <Link href="/" aria-label="Accomplio, to the start">
           <Logo className="size-14" line={16} />
         </Link>
         <h1 className="editorial text-6xl">Privacy</h1>
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
       <Section title="Your camera and recordings">
         <p>
           The camera is off until you turn it on for a session, and a red dot shows while it
-          records. It goes off when you pause or finish. Intent never uses the microphone.
+          records. It goes off when you pause or finish. Accomplio never uses the microphone.
         </p>
         <p>
           Pictures and timelapses are made, edited and kept in your browser. They are never
@@ -89,7 +89,8 @@ export default function PrivacyPage() {
           Deleting a session deletes its recording. Deleting your account deletes every recording in
           the browser you do it from, and signing out asks whether to. Recordings in your other
           browsers, or from a guest account that has expired, stay until you clear those browsers’
-          data for this site.
+          data for this site. So do any made before 2027 at this site’s earlier address,
+          intent-eta-steel.vercel.app, until you clear the data for that address.
         </p>
       </Section>
 
@@ -110,9 +111,9 @@ export default function PrivacyPage() {
 
       <Section title="Signing in with Google or GitHub">
         <p>
-          They tell Intent your name, email address and picture. Intent uses these only to sign you
-          in and to show your name. It can’t see your password, and never reads your mail, files,
-          contacts or code.
+          They tell Accomplio your name, email address and picture. Accomplio uses these only to
+          sign you in and to show your name. It can’t see your password, and never reads your mail,
+          files, contacts or code.
         </p>
       </Section>
 

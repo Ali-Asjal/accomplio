@@ -84,7 +84,7 @@ test('everything can be exported, and the account deleted', async ({ page }) => 
   await page.goto('/settings');
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Export everything' }).click();
-  expect((await download).suggestedFilename()).toBe('intent-data.json');
+  expect((await download).suggestedFilename()).toBe('accomplio-data.json');
 
   await page.getByRole('button', { name: 'Delete account and all data' }).click();
   const dialog = page.getByRole('dialog', { name: 'Delete your account?' });

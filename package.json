@@ -1,5 +1,5 @@
 {
-  "name": "intent",
+  "name": "accomplio",
   "version": "0.0.0",
   "private": true,
   "description": "A web-first focus hub: time blocking, goals with milestones, and private webcam timelapses.",
@@ -23,8 +23,8 @@
     "postinstall": "prisma generate && node scripts/fonts.ts",
     "fonts": "node scripts/fonts.ts",
     "screens": "node scripts/screens/run.ts",
-    "db:start": "prisma dev --detach --name intent",
-    "db:stop": "prisma dev stop intent",
+    "db:start": "prisma dev --detach --name accomplio",
+    "db:stop": "prisma dev stop accomplio",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "test:integration": "vitest run --config vitest.integration.config.ts"

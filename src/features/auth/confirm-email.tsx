@@ -50,7 +50,7 @@ function Confirm({ token }: Readonly<{ token: string }>) {
         </p>
       )}
       <p className="text-sm text-muted-foreground">
-        Confirm only if you made an Intent account with this address yourself.
+        Confirm only if you made an Accomplio account with this address yourself.
       </p>
       <Button disabled={pending} onClick={() => void confirm()}>
         Confirm email address
