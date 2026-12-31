@@ -1,6 +1,6 @@
 /**
  * Takes the pictures of the app that are on the landing page, in every theme, from the real app
- * with a sample account. Run it again after a page in them changes, with the names of some of them
+ * with a sample account, and makes the README's moving picture and the one for shared links. Run it again after a page in them changes, with the names of some of them
  * to retake only those:
  *
  *   npm run dev
@@ -23,7 +23,9 @@ import { join } from 'node:path';
 import { format } from 'prettier';
 import sharp from 'sharp';
 import { fill, now, site, timeZone } from './account.ts';
+import { filmDemo } from './demo.ts';
 import { fillGallery, recordScene } from './recordings.ts';
+import { takeShareImage } from './share.ts';
 
 const folder = join(import.meta.dirname, '../../src/features/landing/screens');
 const themes = ['dark', 'light', 'grey'] as const;
@@ -216,6 +218,14 @@ try {
     }
   };
   await Promise.all([work(), work(), work()]);
+  // Made from the pictures above.
+  if (wanted('share')) await takeShareImage(browser);
+  // Last, because it changes the account.
+  if (wanted('demo')) {
+    const context = await open(browser, { viewport: wide.viewport }, account);
+    await filmDemo(context);
+    await context.close();
+  }
 } finally {
   await browser.close();
 }
