@@ -186,7 +186,7 @@ export function SettingsScreen({ returned }: Readonly<{ returned: Problem | null
                 </Button>
               )}
             </Row>
-            <Row label="Everything (JSON file)">
+            <Row label="Everything you have made (JSON file)">
               {(id) => (
                 <Button asChild variant="outline" size="sm">
                   <a id={id} href="/api/v1/account" download aria-label="Export everything">
